@@ -9,125 +9,45 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as Volume1RouteImport } from './routes/volume-1'
-import { Route as TodayRouteImport } from './routes/today'
-import { Route as SupportRouteImport } from './routes/support'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ShelfRouteImport } from './routes/shelf'
-import { Route as SharePreviewRouteImport } from './routes/share-preview'
-import { Route as SafetySupportRouteImport } from './routes/safety-support'
-import { Route as ReflectRouteImport } from './routes/reflect'
-import { Route as PostcardPreviewRouteImport } from './routes/postcard-preview'
-import { Route as PayForwardRouteImport } from './routes/pay-forward'
-import { Route as NoteFramePreviewRouteImport } from './routes/note-frame-preview'
-import { Route as GiftRouteImport } from './routes/gift'
-import { Route as FilmsRouteImport } from './routes/films'
-import { Route as FeelingsRouteImport } from './routes/feelings'
-import { Route as CollectionsRouteImport } from './routes/collections'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AccountRouteImport } from './routes/account'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as Volume1IndexRouteImport } from './routes/volume-1.index'
-import { Route as WriteCategorySlugRouteImport } from './routes/write.$categorySlug'
-import { Route as Volume1UnlockRouteImport } from './routes/volume-1.unlock'
-import { Route as Volume1PreviewRouteImport } from './routes/volume-1.preview'
-import { Route as NoteCategorySlugRouteImport } from './routes/note.$categorySlug'
-import { Route as FilmsSlugRouteImport } from './routes/films_.$slug'
-import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
-import { Route as AdminFilmsRouteImport } from './routes/admin.films'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as FeelingsRouteImport } from './routes/feelings'
+import { Route as FilmsRouteImport } from './routes/films'
+import { Route as GiftRouteImport } from './routes/gift'
+import { Route as NoteFramePreviewRouteImport } from './routes/note-frame-preview'
+import { Route as PayForwardRouteImport } from './routes/pay-forward'
+import { Route as PostcardPreviewRouteImport } from './routes/postcard-preview'
+import { Route as ReflectRouteImport } from './routes/reflect'
+import { Route as SafetySupportRouteImport } from './routes/safety-support'
+import { Route as SharePreviewRouteImport } from './routes/share-preview'
+import { Route as ShelfRouteImport } from './routes/shelf'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as TodayRouteImport } from './routes/today'
+import { Route as Volume1RouteImport } from './routes/volume-1'
 import { Route as AdminEmailsRouteImport } from './routes/admin.emails'
-import { Route as Volume1ReadChapterRouteImport } from './routes/volume-1.read.$chapter'
-import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
+import { Route as AdminFilmsRouteImport } from './routes/admin.films'
+import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
+import { Route as FilmsSlugRouteImport } from './routes/films_.$slug'
+import { Route as NoteCategorySlugRouteImport } from './routes/note.$categorySlug'
+import { Route as Volume1IndexRouteImport } from './routes/volume-1.index'
+import { Route as Volume1PreviewRouteImport } from './routes/volume-1.preview'
+import { Route as Volume1UnlockRouteImport } from './routes/volume-1.unlock'
+import { Route as WriteCategorySlugRouteImport } from './routes/write.$categorySlug'
 import { Route as ApiPublicQuietLetterSubscribeRouteImport } from './routes/api/public/quiet-letter-subscribe'
-import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
-import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
-import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
+import { Route as Volume1ReadChapterRouteImport } from './routes/volume-1.read.$chapter'
 import { Route as ApiFilmsSlugKindRouteImport } from './routes/api/films/$slug.$kind'
+import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
 
-const Volume1Route = Volume1RouteImport.update({
-  id: '/volume-1',
-  path: '/volume-1',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TodayRoute = TodayRouteImport.update({
-  id: '/today',
-  path: '/today',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SupportRoute = SupportRouteImport.update({
-  id: '/support',
-  path: '/support',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShelfRoute = ShelfRouteImport.update({
-  id: '/shelf',
-  path: '/shelf',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SharePreviewRoute = SharePreviewRouteImport.update({
-  id: '/share-preview',
-  path: '/share-preview',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SafetySupportRoute = SafetySupportRouteImport.update({
-  id: '/safety-support',
-  path: '/safety-support',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReflectRoute = ReflectRouteImport.update({
-  id: '/reflect',
-  path: '/reflect',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PostcardPreviewRoute = PostcardPreviewRouteImport.update({
-  id: '/postcard-preview',
-  path: '/postcard-preview',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PayForwardRoute = PayForwardRouteImport.update({
-  id: '/pay-forward',
-  path: '/pay-forward',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NoteFramePreviewRoute = NoteFramePreviewRouteImport.update({
-  id: '/note-frame-preview',
-  path: '/note-frame-preview',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GiftRoute = GiftRouteImport.update({
-  id: '/gift',
-  path: '/gift',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FilmsRoute = FilmsRouteImport.update({
-  id: '/films',
-  path: '/films',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FeelingsRoute = FeelingsRouteImport.update({
-  id: '/feelings',
-  path: '/feelings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CollectionsRoute = CollectionsRouteImport.update({
-  id: '/collections',
-  path: '/collections',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -135,49 +55,89 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Volume1IndexRoute = Volume1IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => Volume1Route,
-} as any)
-const WriteCategorySlugRoute = WriteCategorySlugRouteImport.update({
-  id: '/write/$categorySlug',
-  path: '/write/$categorySlug',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Volume1UnlockRoute = Volume1UnlockRouteImport.update({
-  id: '/unlock',
-  path: '/unlock',
-  getParentRoute: () => Volume1Route,
-} as any)
-const Volume1PreviewRoute = Volume1PreviewRouteImport.update({
-  id: '/preview',
-  path: '/preview',
-  getParentRoute: () => Volume1Route,
-} as any)
-const NoteCategorySlugRoute = NoteCategorySlugRouteImport.update({
-  id: '/note/$categorySlug',
-  path: '/note/$categorySlug',
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FilmsSlugRoute = FilmsSlugRouteImport.update({
-  id: '/films_/$slug',
-  path: '/films/$slug',
+const FeelingsRoute = FeelingsRouteImport.update({
+  id: '/feelings',
+  path: '/feelings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
-  id: '/email/unsubscribe',
-  path: '/email/unsubscribe',
+const FilmsRoute = FilmsRouteImport.update({
+  id: '/films',
+  path: '/films',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminFilmsRoute = AdminFilmsRouteImport.update({
-  id: '/admin/films',
-  path: '/admin/films',
+const GiftRoute = GiftRouteImport.update({
+  id: '/gift',
+  path: '/gift',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoteFramePreviewRoute = NoteFramePreviewRouteImport.update({
+  id: '/note-frame-preview',
+  path: '/note-frame-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayForwardRoute = PayForwardRouteImport.update({
+  id: '/pay-forward',
+  path: '/pay-forward',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostcardPreviewRoute = PostcardPreviewRouteImport.update({
+  id: '/postcard-preview',
+  path: '/postcard-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReflectRoute = ReflectRouteImport.update({
+  id: '/reflect',
+  path: '/reflect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafetySupportRoute = SafetySupportRouteImport.update({
+  id: '/safety-support',
+  path: '/safety-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SharePreviewRoute = SharePreviewRouteImport.update({
+  id: '/share-preview',
+  path: '/share-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShelfRoute = ShelfRouteImport.update({
+  id: '/shelf',
+  path: '/shelf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TodayRoute = TodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Volume1Route = Volume1RouteImport.update({
+  id: '/volume-1',
+  path: '/volume-1',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminEmailsRoute = AdminEmailsRouteImport.update({
@@ -185,14 +145,44 @@ const AdminEmailsRoute = AdminEmailsRouteImport.update({
   path: '/admin/emails',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Volume1ReadChapterRoute = Volume1ReadChapterRouteImport.update({
-  id: '/read/$chapter',
-  path: '/read/$chapter',
+const AdminFilmsRoute = AdminFilmsRouteImport.update({
+  id: '/admin/films',
+  path: '/admin/films',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
+  id: '/email/unsubscribe',
+  path: '/email/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FilmsSlugRoute = FilmsSlugRouteImport.update({
+  id: '/films_/$slug',
+  path: '/films/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoteCategorySlugRoute = NoteCategorySlugRouteImport.update({
+  id: '/note/$categorySlug',
+  path: '/note/$categorySlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Volume1IndexRoute = Volume1IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => Volume1Route,
 } as any)
-const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
-  id: '/lovable/email/suppression',
-  path: '/lovable/email/suppression',
+const Volume1PreviewRoute = Volume1PreviewRouteImport.update({
+  id: '/preview',
+  path: '/preview',
+  getParentRoute: () => Volume1Route,
+} as any)
+const Volume1UnlockRoute = Volume1UnlockRouteImport.update({
+  id: '/unlock',
+  path: '/unlock',
+  getParentRoute: () => Volume1Route,
+} as any)
+const WriteCategorySlugRoute = WriteCategorySlugRouteImport.update({
+  id: '/write/$categorySlug',
+  path: '/write/$categorySlug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicQuietLetterSubscribeRoute =
@@ -201,10 +191,25 @@ const ApiPublicQuietLetterSubscribeRoute =
     path: '/api/public/quiet-letter-subscribe',
     getParentRoute: () => rootRouteImport,
   } as any)
-const LovableEmailTransactionalSendRoute =
-  LovableEmailTransactionalSendRouteImport.update({
-    id: '/lovable/email/transactional/send',
-    path: '/lovable/email/transactional/send',
+const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
+  id: '/lovable/email/suppression',
+  path: '/lovable/email/suppression',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Volume1ReadChapterRoute = Volume1ReadChapterRouteImport.update({
+  id: '/read/$chapter',
+  path: '/read/$chapter',
+  getParentRoute: () => Volume1Route,
+} as any)
+const ApiFilmsSlugKindRoute = ApiFilmsSlugKindRouteImport.update({
+  id: '/api/films/$slug/$kind',
+  path: '/api/films/$slug/$kind',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailQueueProcessRoute =
+  LovableEmailQueueProcessRouteImport.update({
+    id: '/lovable/email/queue/process',
+    path: '/lovable/email/queue/process',
     getParentRoute: () => rootRouteImport,
   } as any)
 const LovableEmailTransactionalPreviewRoute =
@@ -213,17 +218,12 @@ const LovableEmailTransactionalPreviewRoute =
     path: '/lovable/email/transactional/preview',
     getParentRoute: () => rootRouteImport,
   } as any)
-const LovableEmailQueueProcessRoute =
-  LovableEmailQueueProcessRouteImport.update({
-    id: '/lovable/email/queue/process',
-    path: '/lovable/email/queue/process',
+const LovableEmailTransactionalSendRoute =
+  LovableEmailTransactionalSendRouteImport.update({
+    id: '/lovable/email/transactional/send',
+    path: '/lovable/email/transactional/send',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiFilmsSlugKindRoute = ApiFilmsSlugKindRouteImport.update({
-  id: '/api/films/$slug/$kind',
-  path: '/api/films/$slug/$kind',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -485,123 +485,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/volume-1': {
-      id: '/volume-1'
-      path: '/volume-1'
-      fullPath: '/volume-1'
-      preLoaderRoute: typeof Volume1RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/today': {
-      id: '/today'
-      path: '/today'
-      fullPath: '/today'
-      preLoaderRoute: typeof TodayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/support': {
-      id: '/support'
-      path: '/support'
-      fullPath: '/support'
-      preLoaderRoute: typeof SupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shelf': {
-      id: '/shelf'
-      path: '/shelf'
-      fullPath: '/shelf'
-      preLoaderRoute: typeof ShelfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/share-preview': {
-      id: '/share-preview'
-      path: '/share-preview'
-      fullPath: '/share-preview'
-      preLoaderRoute: typeof SharePreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/safety-support': {
-      id: '/safety-support'
-      path: '/safety-support'
-      fullPath: '/safety-support'
-      preLoaderRoute: typeof SafetySupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reflect': {
-      id: '/reflect'
-      path: '/reflect'
-      fullPath: '/reflect'
-      preLoaderRoute: typeof ReflectRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/postcard-preview': {
-      id: '/postcard-preview'
-      path: '/postcard-preview'
-      fullPath: '/postcard-preview'
-      preLoaderRoute: typeof PostcardPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pay-forward': {
-      id: '/pay-forward'
-      path: '/pay-forward'
-      fullPath: '/pay-forward'
-      preLoaderRoute: typeof PayForwardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/note-frame-preview': {
-      id: '/note-frame-preview'
-      path: '/note-frame-preview'
-      fullPath: '/note-frame-preview'
-      preLoaderRoute: typeof NoteFramePreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gift': {
-      id: '/gift'
-      path: '/gift'
-      fullPath: '/gift'
-      preLoaderRoute: typeof GiftRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/films': {
-      id: '/films'
-      path: '/films'
-      fullPath: '/films'
-      preLoaderRoute: typeof FilmsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/feelings': {
-      id: '/feelings'
-      path: '/feelings'
-      fullPath: '/feelings'
-      preLoaderRoute: typeof FeelingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/collections': {
-      id: '/collections'
-      path: '/collections'
-      fullPath: '/collections'
-      preLoaderRoute: typeof CollectionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -611,67 +499,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/volume-1/': {
-      id: '/volume-1/'
-      path: '/'
-      fullPath: '/volume-1/'
-      preLoaderRoute: typeof Volume1IndexRouteImport
-      parentRoute: typeof Volume1Route
-    }
-    '/write/$categorySlug': {
-      id: '/write/$categorySlug'
-      path: '/write/$categorySlug'
-      fullPath: '/write/$categorySlug'
-      preLoaderRoute: typeof WriteCategorySlugRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/volume-1/unlock': {
-      id: '/volume-1/unlock'
-      path: '/unlock'
-      fullPath: '/volume-1/unlock'
-      preLoaderRoute: typeof Volume1UnlockRouteImport
-      parentRoute: typeof Volume1Route
-    }
-    '/volume-1/preview': {
-      id: '/volume-1/preview'
-      path: '/preview'
-      fullPath: '/volume-1/preview'
-      preLoaderRoute: typeof Volume1PreviewRouteImport
-      parentRoute: typeof Volume1Route
-    }
-    '/note/$categorySlug': {
-      id: '/note/$categorySlug'
-      path: '/note/$categorySlug'
-      fullPath: '/note/$categorySlug'
-      preLoaderRoute: typeof NoteCategorySlugRouteImport
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/films_/$slug': {
-      id: '/films_/$slug'
-      path: '/films/$slug'
-      fullPath: '/films/$slug'
-      preLoaderRoute: typeof FilmsSlugRouteImport
+    '/feelings': {
+      id: '/feelings'
+      path: '/feelings'
+      fullPath: '/feelings'
+      preLoaderRoute: typeof FeelingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/email/unsubscribe': {
-      id: '/email/unsubscribe'
-      path: '/email/unsubscribe'
-      fullPath: '/email/unsubscribe'
-      preLoaderRoute: typeof EmailUnsubscribeRouteImport
+    '/films': {
+      id: '/films'
+      path: '/films'
+      fullPath: '/films'
+      preLoaderRoute: typeof FilmsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/films': {
-      id: '/admin/films'
-      path: '/admin/films'
-      fullPath: '/admin/films'
-      preLoaderRoute: typeof AdminFilmsRouteImport
+    '/gift': {
+      id: '/gift'
+      path: '/gift'
+      fullPath: '/gift'
+      preLoaderRoute: typeof GiftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/note-frame-preview': {
+      id: '/note-frame-preview'
+      path: '/note-frame-preview'
+      fullPath: '/note-frame-preview'
+      preLoaderRoute: typeof NoteFramePreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pay-forward': {
+      id: '/pay-forward'
+      path: '/pay-forward'
+      fullPath: '/pay-forward'
+      preLoaderRoute: typeof PayForwardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/postcard-preview': {
+      id: '/postcard-preview'
+      path: '/postcard-preview'
+      fullPath: '/postcard-preview'
+      preLoaderRoute: typeof PostcardPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reflect': {
+      id: '/reflect'
+      path: '/reflect'
+      fullPath: '/reflect'
+      preLoaderRoute: typeof ReflectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety-support': {
+      id: '/safety-support'
+      path: '/safety-support'
+      fullPath: '/safety-support'
+      preLoaderRoute: typeof SafetySupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/share-preview': {
+      id: '/share-preview'
+      path: '/share-preview'
+      fullPath: '/share-preview'
+      preLoaderRoute: typeof SharePreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shelf': {
+      id: '/shelf'
+      path: '/shelf'
+      fullPath: '/shelf'
+      preLoaderRoute: typeof ShelfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/today': {
+      id: '/today'
+      path: '/today'
+      fullPath: '/today'
+      preLoaderRoute: typeof TodayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/volume-1': {
+      id: '/volume-1'
+      path: '/volume-1'
+      fullPath: '/volume-1'
+      preLoaderRoute: typeof Volume1RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/emails': {
@@ -681,18 +625,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEmailsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/volume-1/read/$chapter': {
-      id: '/volume-1/read/$chapter'
-      path: '/read/$chapter'
-      fullPath: '/volume-1/read/$chapter'
-      preLoaderRoute: typeof Volume1ReadChapterRouteImport
+    '/admin/films': {
+      id: '/admin/films'
+      path: '/admin/films'
+      fullPath: '/admin/films'
+      preLoaderRoute: typeof AdminFilmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/email/unsubscribe': {
+      id: '/email/unsubscribe'
+      path: '/email/unsubscribe'
+      fullPath: '/email/unsubscribe'
+      preLoaderRoute: typeof EmailUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/films_/$slug': {
+      id: '/films_/$slug'
+      path: '/films/$slug'
+      fullPath: '/films/$slug'
+      preLoaderRoute: typeof FilmsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/note/$categorySlug': {
+      id: '/note/$categorySlug'
+      path: '/note/$categorySlug'
+      fullPath: '/note/$categorySlug'
+      preLoaderRoute: typeof NoteCategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/volume-1/': {
+      id: '/volume-1/'
+      path: '/'
+      fullPath: '/volume-1/'
+      preLoaderRoute: typeof Volume1IndexRouteImport
       parentRoute: typeof Volume1Route
     }
-    '/lovable/email/suppression': {
-      id: '/lovable/email/suppression'
-      path: '/lovable/email/suppression'
-      fullPath: '/lovable/email/suppression'
-      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
+    '/volume-1/preview': {
+      id: '/volume-1/preview'
+      path: '/preview'
+      fullPath: '/volume-1/preview'
+      preLoaderRoute: typeof Volume1PreviewRouteImport
+      parentRoute: typeof Volume1Route
+    }
+    '/volume-1/unlock': {
+      id: '/volume-1/unlock'
+      path: '/unlock'
+      fullPath: '/volume-1/unlock'
+      preLoaderRoute: typeof Volume1UnlockRouteImport
+      parentRoute: typeof Volume1Route
+    }
+    '/write/$categorySlug': {
+      id: '/write/$categorySlug'
+      path: '/write/$categorySlug'
+      fullPath: '/write/$categorySlug'
+      preLoaderRoute: typeof WriteCategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/quiet-letter-subscribe': {
@@ -702,18 +688,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicQuietLetterSubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/transactional/send': {
-      id: '/lovable/email/transactional/send'
-      path: '/lovable/email/transactional/send'
-      fullPath: '/lovable/email/transactional/send'
-      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
+    '/lovable/email/suppression': {
+      id: '/lovable/email/suppression'
+      path: '/lovable/email/suppression'
+      fullPath: '/lovable/email/suppression'
+      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/transactional/preview': {
-      id: '/lovable/email/transactional/preview'
-      path: '/lovable/email/transactional/preview'
-      fullPath: '/lovable/email/transactional/preview'
-      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+    '/volume-1/read/$chapter': {
+      id: '/volume-1/read/$chapter'
+      path: '/read/$chapter'
+      fullPath: '/volume-1/read/$chapter'
+      preLoaderRoute: typeof Volume1ReadChapterRouteImport
+      parentRoute: typeof Volume1Route
+    }
+    '/api/films/$slug/$kind': {
+      id: '/api/films/$slug/$kind'
+      path: '/api/films/$slug/$kind'
+      fullPath: '/api/films/$slug/$kind'
+      preLoaderRoute: typeof ApiFilmsSlugKindRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/queue/process': {
@@ -723,11 +716,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/films/$slug/$kind': {
-      id: '/api/films/$slug/$kind'
-      path: '/api/films/$slug/$kind'
-      fullPath: '/api/films/$slug/$kind'
-      preLoaderRoute: typeof ApiFilmsSlugKindRouteImport
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/send': {
+      id: '/lovable/email/transactional/send'
+      path: '/lovable/email/transactional/send'
+      fullPath: '/lovable/email/transactional/send'
+      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

@@ -1,17 +1,165 @@
-import {createFileRoute,Link,notFound} from '@tanstack/react-router';
-import {useSuspenseQuery} from '@tanstack/react-query';
-import {useState} from 'react';
-import {AppLayout} from '@/components/app-layout';
-import {FilmPlayer} from '@/components/films/film-player';
-import {FilmShare} from '@/components/films/film-share';
-import {FilmSave} from '@/components/films/film-save';
-import {DailyLetterSignup} from '@/components/daily-letter-signup';
-import {filmOptions} from '@/lib/films/public.functions';
-import {filmUrl,FILM_ORIGIN,durationLabel} from '@/lib/films/types';
-import {getNoteByCategorySlug} from '@/lib/note-data';
-import {RouteErrorBoundary,NoteNotFound} from '@/components/route-error';
-export const Route=createFileRoute('/films_/$slug')({loader:async({context,params})=>{const film=await context.queryClient.ensureQueryData(filmOptions(params.slug));if(!film)throw notFound();return film;},errorComponent:RouteErrorBoundary,notFoundComponent:NoteNotFound,head:({loaderData:f})=>f?({links:[{rel:'canonical',href:filmUrl(f.slug)}],meta:[{title:f.seo_title||`${f.title} | The Note You Needed Today`},{name:'description',content:f.seo_description||f.dedication},{property:'og:title',content:f.title},{property:'og:description',content:f.seo_description||f.dedication},{property:'og:type',content:'article'},{property:'og:url',content:filmUrl(f.slug)},{property:'og:image',content:`${FILM_ORIGIN}${f.poster_url}`},{name:'twitter:card',content:'summary_large_image'},{name:'twitter:image',content:`${FILM_ORIGIN}${f.poster_url}`}],scripts:[{type:'application/ld+json',children:JSON.stringify({'@context':'https://schema.org','@type':'VideoObject',name:f.title,description:f.seo_description||f.dedication,thumbnailUrl:[`${FILM_ORIGIN}${f.poster_url}`],uploadDate:`${f.publication_date}T00:00:00+02:00`,duration:`PT${f.duration}S`,contentUrl:`${FILM_ORIGIN}${f.video_url}`,url:filmUrl(f.slug),transcript:f.letter}).replace(/</g,'\\u003c')}]}):({meta:[{title:'Letter not found'},{name:'robots',content:'noindex'}]}),component:FilmPage});
-function FilmPage(){const {slug}=Route.useParams();const {data:f}=useSuspenseQuery(filmOptions(slug));const [ended,setEnded]=useState(false);if(!f)return null;return <AppLayout className="space-y-14 pb-12"><header className="mx-auto max-w-3xl space-y-5 py-6 text-center"><Link to="/films" className="eyebrow-copy">Letters in Motion</Link><h1 className="font-display text-5xl leading-tight sm:text-6xl">{f.title}</h1><p className="font-display text-2xl text-muted-foreground">{f.dedication}</p><p className="text-sm text-muted-foreground"><time dateTime={f.publication_date}>{new Date(`${f.publication_date}T12:00:00Z`).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time> · {durationLabel(f.duration)}</p></header><div className="mx-auto max-w-2xl"><FilmPlayer film={f} onEnded={()=>setEnded(true)}/></div>
- <section className="mx-auto max-w-2xl space-y-5 text-center">{ended&&<div className="space-y-2"><h2 className="font-display text-3xl">Did someone cross your mind while reading this?</h2><p>Perhaps this letter belongs to them too.</p></div>}<div className="flex flex-wrap justify-center gap-3"><FilmShare film={f}/><a className="film-text-link" href="#written-letter">Read the Letter</a><FilmSave id={f.id}/><Link className="film-text-link" to="/feelings">Find Another Note</Link></div></section>
- <article id="written-letter" className="film-letter mx-auto max-w-3xl"><p className="eyebrow-copy mb-8">The written letter</p><h2 className="font-display text-4xl mb-6">{f.title}</h2><p className="mb-10 font-display text-2xl italic">{f.dedication}</p><div className="space-y-6 font-display text-[1.4rem] leading-[1.6] sm:text-2xl">{f.letter.split('\n\n').map((paragraph,i)=><p key={i} className={paragraph==='MAD ♡'||paragraph.startsWith('Merry Christmas')?'film-burgundy':''}>{paragraph}</p>)}</div><div className="film-receipt mt-12"><p className="eyebrow-copy mb-5">Emotional receipt</p>{[['FROM',f.receipt_from],['TO',f.receipt_to],['DATE',f.receipt_date],['TOTAL',f.receipt_total]].map(([key,value])=><div key={key} className="grid grid-cols-[4rem_1fr] gap-3 py-2"><span>{key}:</span><span>{value}</span></div>)}</div></article>
- {f.related_notes.length>0&&<section className="mx-auto max-w-3xl space-y-5"><h2 className="font-display text-3xl">Other words to sit beside you</h2>{f.related_notes.map(slug=>{const n=getNoteByCategorySlug(slug);return n?<Link key={slug} className="block film-text-link" to="/note/$categorySlug" params={{categorySlug:slug}}>{n.title}</Link>:null;})}</section>}<DailyLetterSignup/><p className="text-center text-sm text-muted-foreground">For the words you want to keep a little longer. <Link className="film-text-link" to="/volume-1">Explore Volume 1</Link></p></AppLayout>;}
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { AppLayout } from "@/components/app-layout";
+import { FilmPlayer } from "@/components/films/film-player";
+import { FilmShare } from "@/components/films/film-share";
+import { FilmSave } from "@/components/films/film-save";
+import { DailyLetterSignup } from "@/components/daily-letter-signup";
+import { filmOptions } from "@/lib/films/public.functions";
+import { filmUrl, FILM_ORIGIN, durationLabel } from "@/lib/films/types";
+import { getNoteByCategorySlug } from "@/lib/note-data";
+import { RouteErrorBoundary, NoteNotFound } from "@/components/route-error";
+export const Route = createFileRoute("/films_/$slug")({
+  loader: async ({ context, params }) => {
+    const film = await context.queryClient.ensureQueryData(filmOptions(params.slug));
+    if (!film) throw notFound();
+    return film;
+  },
+  errorComponent: RouteErrorBoundary,
+  notFoundComponent: NoteNotFound,
+  head: ({ loaderData: f }) =>
+    f
+      ? {
+          links: [{ rel: "canonical", href: filmUrl(f.slug) }],
+          meta: [
+            { title: f.seo_title || `${f.title} | The Note You Needed Today` },
+            { name: "description", content: f.seo_description || f.dedication },
+            { property: "og:title", content: f.title },
+            { property: "og:description", content: f.seo_description || f.dedication },
+            { property: "og:type", content: "article" },
+            { property: "og:url", content: filmUrl(f.slug) },
+            { property: "og:image", content: `${FILM_ORIGIN}${f.poster_url}` },
+            { name: "twitter:card", content: "summary_large_image" },
+            { name: "twitter:image", content: `${FILM_ORIGIN}${f.poster_url}` },
+          ],
+          scripts: [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                name: f.title,
+                description: f.seo_description || f.dedication,
+                thumbnailUrl: [`${FILM_ORIGIN}${f.poster_url}`],
+                uploadDate: `${f.publication_date}T00:00:00+02:00`,
+                duration: `PT${f.duration}S`,
+                contentUrl: `${FILM_ORIGIN}${f.video_url}`,
+                url: filmUrl(f.slug),
+                transcript: f.letter,
+              }).replace(/</g, "\\u003c"),
+            },
+          ],
+        }
+      : { meta: [{ title: "Letter not found" }, { name: "robots", content: "noindex" }] },
+  component: FilmPage,
+});
+function FilmPage() {
+  const { slug } = Route.useParams();
+  const { data: f } = useSuspenseQuery(filmOptions(slug));
+  const [ended, setEnded] = useState(false);
+  if (!f) return null;
+  return (
+    <AppLayout className="space-y-14 pb-12">
+      <header className="mx-auto max-w-3xl space-y-5 py-6 text-center">
+        <Link to="/films" className="eyebrow-copy">
+          Letters in Motion
+        </Link>
+        <h1 className="font-display text-5xl leading-tight sm:text-6xl">{f.title}</h1>
+        <p className="font-display text-2xl text-muted-foreground">{f.dedication}</p>
+        <p className="text-sm text-muted-foreground">
+          <time dateTime={f.publication_date}>
+            {new Date(`${f.publication_date}T12:00:00Z`).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              timeZone: "UTC",
+            })}
+          </time>{" "}
+          · {durationLabel(f.duration)}
+        </p>
+      </header>
+      <div className="mx-auto max-w-2xl">
+        <FilmPlayer film={f} onEnded={() => setEnded(true)} />
+      </div>
+      <section className="mx-auto max-w-2xl space-y-5 text-center">
+        {ended && (
+          <div className="space-y-2">
+            <h2 className="font-display text-3xl">
+              Did someone cross your mind while reading this?
+            </h2>
+            <p>Perhaps this letter belongs to them too.</p>
+          </div>
+        )}
+        <div className="flex flex-wrap justify-center gap-3">
+          <FilmShare film={f} />
+          <a className="film-text-link" href="#written-letter">
+            Read the Letter
+          </a>
+          <FilmSave id={f.id} />
+          <Link className="film-text-link" to="/feelings">
+            Find Another Note
+          </Link>
+        </div>
+      </section>
+      <article id="written-letter" className="film-letter mx-auto max-w-3xl">
+        <p className="eyebrow-copy mb-8">The written letter</p>
+        <h2 className="font-display text-4xl mb-6">{f.title}</h2>
+        <p className="mb-10 font-display text-2xl italic">{f.dedication}</p>
+        <div className="space-y-6 font-display text-[1.4rem] leading-[1.6] sm:text-2xl">
+          {f.letter.split("\n\n").map((paragraph, i) => (
+            <p
+              key={i}
+              className={
+                paragraph === "MAD ♡" || paragraph.startsWith("Merry Christmas")
+                  ? "film-burgundy"
+                  : ""
+              }
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        <div className="film-receipt mt-12">
+          <p className="eyebrow-copy mb-5">Emotional receipt</p>
+          {[
+            ["FROM", f.receipt_from],
+            ["TO", f.receipt_to],
+            ["DATE", f.receipt_date],
+            ["TOTAL", f.receipt_total],
+          ].map(([key, value]) => (
+            <div key={key} className="grid grid-cols-[4rem_1fr] gap-3 py-2">
+              <span>{key}:</span>
+              <span>{value}</span>
+            </div>
+          ))}
+        </div>
+      </article>
+      {f.related_notes.length > 0 && (
+        <section className="mx-auto max-w-3xl space-y-5">
+          <h2 className="font-display text-3xl">Other words to sit beside you</h2>
+          {f.related_notes.map((slug) => {
+            const n = getNoteByCategorySlug(slug);
+            return n ? (
+              <Link
+                key={slug}
+                className="block film-text-link"
+                to="/note/$categorySlug"
+                params={{ categorySlug: slug }}
+              >
+                {n.title}
+              </Link>
+            ) : null;
+          })}
+        </section>
+      )}
+      <DailyLetterSignup />
+      <p className="text-center text-sm text-muted-foreground">
+        For the words you want to keep a little longer.{" "}
+        <Link className="film-text-link" to="/volume-1">
+          Explore Volume 1
+        </Link>
+      </p>
+    </AppLayout>
+  );
+}

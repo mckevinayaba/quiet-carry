@@ -139,7 +139,6 @@ function AppLayoutShell({ children, className }: AppLayoutProps) {
       <main className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)}>{children}</main>
 
       <FilmFooter />
-      <div className="mx-auto max-w-6xl px-4 pb-6 sm:hidden"><Link to="/films" className="film-text-link">Letters in Motion</Link></div>
 
       {/* Bottom nav — mobile only (hidden at sm+) */}
       <nav className="bottom-nav sm:hidden" aria-label="Primary navigation">

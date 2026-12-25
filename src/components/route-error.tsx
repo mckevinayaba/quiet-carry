@@ -4,7 +4,7 @@ import { AppLayout } from "@/components/app-layout";
 import { Button } from "@/components/ui/button";
 
 interface ErrorProps {
-  error: Error;
+  error: unknown;
   reset: () => void;
 }
 
