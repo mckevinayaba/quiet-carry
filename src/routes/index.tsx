@@ -1,5 +1,8 @@
 ﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { HomepageFilm } from "@/components/films/film-feature";
+import { featureOptions } from "@/lib/films/public.functions";
+import { NoteNotFound } from "@/components/route-error";
 import { ShareNote } from "@/components/share-note";
 import { Smartphone } from "lucide-react";
 import {
@@ -32,6 +35,8 @@ import manifestoWindow from "@/assets/manifesto-window.jpg";
 import volumeCollage from "@/assets/volume-one-collage.jpg";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(featureOptions()),
+  notFoundComponent: NoteNotFound,
   errorComponent: RouteErrorBoundary,
   head: () => ({
     links: [{ rel: "canonical", href: "https://thenoteyouneeded.today/" }],
@@ -70,6 +75,7 @@ function Landing() {
   return (
     <>
       <Hero />
+      <Suspense fallback={<p className="text-sm text-muted-foreground">Opening Letters in Motion…</p>}><HomepageFilm /></Suspense>
       <CategoriesPreview />
       <HowItWorks />
       <TodaysNote />

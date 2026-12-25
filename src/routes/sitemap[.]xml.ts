@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "";
+const BASE_URL = "https://thenoteyouneeded.today";
 
 interface SitemapEntry {
   path: string;
@@ -22,6 +22,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/support", changefreq: "monthly", priority: "0.7" },
         ];
 
+        const { publicFilms } = await import("@/lib/films/public.server");
+        entries.push({ path: "/films", changefreq: "weekly", priority: "0.9" });
+        for (let offset = 0; ; offset += 24) {
+          const films = await publicFilms(undefined, offset);
+          for (const film of films) entries.push({ path: `/films/${film.slug}`, changefreq: "monthly", priority: "0.8" });
+          if (films.length < 24) break;
+        }
         const urls = entries.map((entry) =>
           [
             "  <url>",

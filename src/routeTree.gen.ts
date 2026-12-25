@@ -21,8 +21,10 @@ import { Route as PostcardPreviewRouteImport } from './routes/postcard-preview'
 import { Route as PayForwardRouteImport } from './routes/pay-forward'
 import { Route as NoteFramePreviewRouteImport } from './routes/note-frame-preview'
 import { Route as GiftRouteImport } from './routes/gift'
+import { Route as FilmsRouteImport } from './routes/films'
 import { Route as FeelingsRouteImport } from './routes/feelings'
 import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -31,7 +33,9 @@ import { Route as WriteCategorySlugRouteImport } from './routes/write.$categoryS
 import { Route as Volume1UnlockRouteImport } from './routes/volume-1.unlock'
 import { Route as Volume1PreviewRouteImport } from './routes/volume-1.preview'
 import { Route as NoteCategorySlugRouteImport } from './routes/note.$categorySlug'
+import { Route as FilmsSlugRouteImport } from './routes/films_.$slug'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
+import { Route as AdminFilmsRouteImport } from './routes/admin.films'
 import { Route as AdminEmailsRouteImport } from './routes/admin.emails'
 import { Route as Volume1ReadChapterRouteImport } from './routes/volume-1.read.$chapter'
 import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
@@ -39,6 +43,7 @@ import { Route as ApiPublicQuietLetterSubscribeRouteImport } from './routes/api/
 import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as ApiFilmsSlugKindRouteImport } from './routes/api/films/$slug.$kind'
 
 const Volume1Route = Volume1RouteImport.update({
   id: '/volume-1',
@@ -100,6 +105,11 @@ const GiftRoute = GiftRouteImport.update({
   path: '/gift',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FilmsRoute = FilmsRouteImport.update({
+  id: '/films',
+  path: '/films',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeelingsRoute = FeelingsRouteImport.update({
   id: '/feelings',
   path: '/feelings',
@@ -108,6 +118,11 @@ const FeelingsRoute = FeelingsRouteImport.update({
 const CollectionsRoute = CollectionsRouteImport.update({
   id: '/collections',
   path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountRoute = AccountRouteImport.update({
@@ -150,9 +165,19 @@ const NoteCategorySlugRoute = NoteCategorySlugRouteImport.update({
   path: '/note/$categorySlug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FilmsSlugRoute = FilmsSlugRouteImport.update({
+  id: '/films_/$slug',
+  path: '/films/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
   id: '/email/unsubscribe',
   path: '/email/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminFilmsRoute = AdminFilmsRouteImport.update({
+  id: '/admin/films',
+  path: '/admin/films',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminEmailsRoute = AdminEmailsRouteImport.update({
@@ -194,13 +219,20 @@ const LovableEmailQueueProcessRoute =
     path: '/lovable/email/queue/process',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiFilmsSlugKindRoute = ApiFilmsSlugKindRouteImport.update({
+  id: '/api/films/$slug/$kind',
+  path: '/api/films/$slug/$kind',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
   '/collections': typeof CollectionsRoute
   '/feelings': typeof FeelingsRoute
+  '/films': typeof FilmsRoute
   '/gift': typeof GiftRoute
   '/note-frame-preview': typeof NoteFramePreviewRoute
   '/pay-forward': typeof PayForwardRoute
@@ -214,7 +246,9 @@ export interface FileRoutesByFullPath {
   '/today': typeof TodayRoute
   '/volume-1': typeof Volume1RouteWithChildren
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/films': typeof AdminFilmsRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
+  '/films/$slug': typeof FilmsSlugRoute
   '/note/$categorySlug': typeof NoteCategorySlugRoute
   '/volume-1/preview': typeof Volume1PreviewRoute
   '/volume-1/unlock': typeof Volume1UnlockRoute
@@ -223,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/api/public/quiet-letter-subscribe': typeof ApiPublicQuietLetterSubscribeRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/volume-1/read/$chapter': typeof Volume1ReadChapterRoute
+  '/api/films/$slug/$kind': typeof ApiFilmsSlugKindRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
@@ -231,8 +266,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
   '/collections': typeof CollectionsRoute
   '/feelings': typeof FeelingsRoute
+  '/films': typeof FilmsRoute
   '/gift': typeof GiftRoute
   '/note-frame-preview': typeof NoteFramePreviewRoute
   '/pay-forward': typeof PayForwardRoute
@@ -245,7 +282,9 @@ export interface FileRoutesByTo {
   '/support': typeof SupportRoute
   '/today': typeof TodayRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/films': typeof AdminFilmsRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
+  '/films/$slug': typeof FilmsSlugRoute
   '/note/$categorySlug': typeof NoteCategorySlugRoute
   '/volume-1/preview': typeof Volume1PreviewRoute
   '/volume-1/unlock': typeof Volume1UnlockRoute
@@ -254,6 +293,7 @@ export interface FileRoutesByTo {
   '/api/public/quiet-letter-subscribe': typeof ApiPublicQuietLetterSubscribeRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/volume-1/read/$chapter': typeof Volume1ReadChapterRoute
+  '/api/films/$slug/$kind': typeof ApiFilmsSlugKindRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
@@ -263,8 +303,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
   '/collections': typeof CollectionsRoute
   '/feelings': typeof FeelingsRoute
+  '/films': typeof FilmsRoute
   '/gift': typeof GiftRoute
   '/note-frame-preview': typeof NoteFramePreviewRoute
   '/pay-forward': typeof PayForwardRoute
@@ -278,7 +320,9 @@ export interface FileRoutesById {
   '/today': typeof TodayRoute
   '/volume-1': typeof Volume1RouteWithChildren
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/films': typeof AdminFilmsRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
+  '/films_/$slug': typeof FilmsSlugRoute
   '/note/$categorySlug': typeof NoteCategorySlugRoute
   '/volume-1/preview': typeof Volume1PreviewRoute
   '/volume-1/unlock': typeof Volume1UnlockRoute
@@ -287,6 +331,7 @@ export interface FileRoutesById {
   '/api/public/quiet-letter-subscribe': typeof ApiPublicQuietLetterSubscribeRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/volume-1/read/$chapter': typeof Volume1ReadChapterRoute
+  '/api/films/$slug/$kind': typeof ApiFilmsSlugKindRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
@@ -297,8 +342,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/auth'
     | '/collections'
     | '/feelings'
+    | '/films'
     | '/gift'
     | '/note-frame-preview'
     | '/pay-forward'
@@ -312,7 +359,9 @@ export interface FileRouteTypes {
     | '/today'
     | '/volume-1'
     | '/admin/emails'
+    | '/admin/films'
     | '/email/unsubscribe'
+    | '/films/$slug'
     | '/note/$categorySlug'
     | '/volume-1/preview'
     | '/volume-1/unlock'
@@ -321,6 +370,7 @@ export interface FileRouteTypes {
     | '/api/public/quiet-letter-subscribe'
     | '/lovable/email/suppression'
     | '/volume-1/read/$chapter'
+    | '/api/films/$slug/$kind'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
@@ -329,8 +379,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/auth'
     | '/collections'
     | '/feelings'
+    | '/films'
     | '/gift'
     | '/note-frame-preview'
     | '/pay-forward'
@@ -343,7 +395,9 @@ export interface FileRouteTypes {
     | '/support'
     | '/today'
     | '/admin/emails'
+    | '/admin/films'
     | '/email/unsubscribe'
+    | '/films/$slug'
     | '/note/$categorySlug'
     | '/volume-1/preview'
     | '/volume-1/unlock'
@@ -352,6 +406,7 @@ export interface FileRouteTypes {
     | '/api/public/quiet-letter-subscribe'
     | '/lovable/email/suppression'
     | '/volume-1/read/$chapter'
+    | '/api/films/$slug/$kind'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
@@ -360,8 +415,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/auth'
     | '/collections'
     | '/feelings'
+    | '/films'
     | '/gift'
     | '/note-frame-preview'
     | '/pay-forward'
@@ -375,7 +432,9 @@ export interface FileRouteTypes {
     | '/today'
     | '/volume-1'
     | '/admin/emails'
+    | '/admin/films'
     | '/email/unsubscribe'
+    | '/films_/$slug'
     | '/note/$categorySlug'
     | '/volume-1/preview'
     | '/volume-1/unlock'
@@ -384,6 +443,7 @@ export interface FileRouteTypes {
     | '/api/public/quiet-letter-subscribe'
     | '/lovable/email/suppression'
     | '/volume-1/read/$chapter'
+    | '/api/films/$slug/$kind'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
@@ -393,8 +453,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
+  AuthRoute: typeof AuthRoute
   CollectionsRoute: typeof CollectionsRoute
   FeelingsRoute: typeof FeelingsRoute
+  FilmsRoute: typeof FilmsRoute
   GiftRoute: typeof GiftRoute
   NoteFramePreviewRoute: typeof NoteFramePreviewRoute
   PayForwardRoute: typeof PayForwardRoute
@@ -408,11 +470,14 @@ export interface RootRouteChildren {
   TodayRoute: typeof TodayRoute
   Volume1Route: typeof Volume1RouteWithChildren
   AdminEmailsRoute: typeof AdminEmailsRoute
+  AdminFilmsRoute: typeof AdminFilmsRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
+  FilmsSlugRoute: typeof FilmsSlugRoute
   NoteCategorySlugRoute: typeof NoteCategorySlugRoute
   WriteCategorySlugRoute: typeof WriteCategorySlugRoute
   ApiPublicQuietLetterSubscribeRoute: typeof ApiPublicQuietLetterSubscribeRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
+  ApiFilmsSlugKindRoute: typeof ApiFilmsSlugKindRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   LovableEmailTransactionalSendRoute: typeof LovableEmailTransactionalSendRoute
@@ -504,6 +569,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GiftRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/films': {
+      id: '/films'
+      path: '/films'
+      fullPath: '/films'
+      preLoaderRoute: typeof FilmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feelings': {
       id: '/feelings'
       path: '/feelings'
@@ -516,6 +588,13 @@ declare module '@tanstack/react-router' {
       path: '/collections'
       fullPath: '/collections'
       preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account': {
@@ -574,11 +653,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NoteCategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/films_/$slug': {
+      id: '/films_/$slug'
+      path: '/films/$slug'
+      fullPath: '/films/$slug'
+      preLoaderRoute: typeof FilmsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/email/unsubscribe': {
       id: '/email/unsubscribe'
       path: '/email/unsubscribe'
       fullPath: '/email/unsubscribe'
       preLoaderRoute: typeof EmailUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/films': {
+      id: '/admin/films'
+      path: '/admin/films'
+      fullPath: '/admin/films'
+      preLoaderRoute: typeof AdminFilmsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/emails': {
@@ -630,6 +723,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/films/$slug/$kind': {
+      id: '/api/films/$slug/$kind'
+      path: '/api/films/$slug/$kind'
+      fullPath: '/api/films/$slug/$kind'
+      preLoaderRoute: typeof ApiFilmsSlugKindRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -654,8 +754,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
+  AuthRoute: AuthRoute,
   CollectionsRoute: CollectionsRoute,
   FeelingsRoute: FeelingsRoute,
+  FilmsRoute: FilmsRoute,
   GiftRoute: GiftRoute,
   NoteFramePreviewRoute: NoteFramePreviewRoute,
   PayForwardRoute: PayForwardRoute,
@@ -669,11 +771,14 @@ const rootRouteChildren: RootRouteChildren = {
   TodayRoute: TodayRoute,
   Volume1Route: Volume1RouteWithChildren,
   AdminEmailsRoute: AdminEmailsRoute,
+  AdminFilmsRoute: AdminFilmsRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
+  FilmsSlugRoute: FilmsSlugRoute,
   NoteCategorySlugRoute: NoteCategorySlugRoute,
   WriteCategorySlugRoute: WriteCategorySlugRoute,
   ApiPublicQuietLetterSubscribeRoute: ApiPublicQuietLetterSubscribeRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
+  ApiFilmsSlugKindRoute: ApiFilmsSlugKindRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   LovableEmailTransactionalSendRoute: LovableEmailTransactionalSendRoute,

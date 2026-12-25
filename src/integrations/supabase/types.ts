@@ -163,6 +163,183 @@ export type Database = {
         }
         Relationships: []
       }
+      film_feature: {
+        Row: {
+          ends_at: string | null
+          film_id: string | null
+          id: number
+          starts_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ends_at?: string | null
+          film_id?: string | null
+          id?: number
+          starts_at?: string | null
+        }
+        Update: {
+          ends_at?: string | null
+          film_id?: string | null
+          id?: number
+          starts_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "film_feature_film_id_fkey"
+            columns: ["film_id"]
+            isOneToOne: false
+            referencedRelation: "films"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      film_media: {
+        Row: {
+          bytes: number | null
+          created_at: string
+          duration: number | null
+          height: number | null
+          id: string
+          kind: string
+          path: string
+          verified: boolean
+          width: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          bytes?: number | null
+          created_at?: string
+          duration?: number | null
+          height?: number | null
+          id?: string
+          kind: string
+          path: string
+          verified?: boolean
+          width?: number | null
+        }
+        Update: {
+          bytes?: number | null
+          created_at?: string
+          duration?: number | null
+          height?: number | null
+          id?: string
+          kind?: string
+          path?: string
+          verified?: boolean
+          width?: number | null
+        }
+        Relationships: []
+      }
+      films: {
+        Row: {
+          created_at: string
+          dedication: string
+          downloads_enabled: boolean
+          id: string
+          letter: string
+          poster_id: string | null
+          publication_date: string
+          publish_at: string
+          receipt_date: string
+          receipt_from: string
+          receipt_to: string
+          receipt_total: string
+          related_notes: string[]
+          seo_description: string
+          seo_title: string
+          share_caption: string
+          signature: string
+          slug: string
+          status: string
+          themes: string[]
+          title: string
+          updated_at: string
+          video_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dedication?: string
+          downloads_enabled?: boolean
+          id?: string
+          letter?: string
+          poster_id?: string | null
+          publication_date?: string
+          publish_at?: string
+          receipt_date?: string
+          receipt_from?: string
+          receipt_to?: string
+          receipt_total?: string
+          related_notes?: string[]
+          seo_description?: string
+          seo_title?: string
+          share_caption?: string
+          signature?: string
+          slug: string
+          status?: string
+          themes?: string[]
+          title: string
+          updated_at?: string
+          video_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          dedication?: string
+          downloads_enabled?: boolean
+          id?: string
+          letter?: string
+          poster_id?: string | null
+          publication_date?: string
+          publish_at?: string
+          receipt_date?: string
+          receipt_from?: string
+          receipt_to?: string
+          receipt_total?: string
+          related_notes?: string[]
+          seo_description?: string
+          seo_title?: string
+          share_caption?: string
+          signature?: string
+          slug?: string
+          status?: string
+          themes?: string[]
+          title?: string
+          updated_at?: string
+          video_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "films_poster_id_fkey"
+            columns: ["poster_id"]
+            isOneToOne: false
+            referencedRelation: "film_media"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "films_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "film_media"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      site_social_links: {
+        Row: {
+          platform: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          platform: string
+          url: string
+        }
+        Update: {
+          platform?: string
+          url?: string
+        }
+        Relationships: []
+      }
       suppressed_emails: {
         Row: {
           created_at: string
@@ -212,6 +389,52 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_saved_films: {
+        Row: {
+          film_id: string
+          saved_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          film_id: string
+          saved_at?: string
+          user_id: string
+        }
+        Update: {
+          film_id?: string
+          saved_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_saved_films_film_id_fkey"
+            columns: ["film_id"]
+            isOneToOne: false
+            referencedRelation: "films"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_saved_notes: {
         Row: {
@@ -302,6 +525,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_film_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
@@ -313,6 +537,13 @@ export type Database = {
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
       }
       move_to_dlq: {
         Args: {
@@ -334,7 +565,7 @@ export type Database = {
       redeem_volume1_code: { Args: { input_code: string }; Returns: Json }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -461,6 +692,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

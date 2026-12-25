@@ -8,6 +8,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { FilmFooter } from "@/components/films/film-footer";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ const desktopNavLinks = [
   { to: "/", label: "Home" },
   { to: "/feelings", label: "Feelings" },
   { to: "/today", label: "Today" },
+  { to: "/films", label: "Letters in Motion" },
   { to: "/volume-1", label: "Volume 1" },
   { to: "/about", label: "About" },
 ] as const;
@@ -90,6 +92,8 @@ function AppLayoutShell({ children, className }: AppLayoutProps) {
           </div>
         </div>
 
+        <nav className="sm:hidden pt-2" aria-label="Letters navigation"><Link to="/films" className="film-text-link">Letters in Motion</Link></nav>
+
         {/* Desktop nav — hidden on mobile, shown at sm+ */}
         <nav
           className="hidden items-center justify-between border-t border-border pt-2 sm:flex"
@@ -133,6 +137,9 @@ function AppLayoutShell({ children, className }: AppLayoutProps) {
       </header>
 
       <main className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)}>{children}</main>
+
+      <FilmFooter />
+      <div className="mx-auto max-w-6xl px-4 pb-6 sm:hidden"><Link to="/films" className="film-text-link">Letters in Motion</Link></div>
 
       {/* Bottom nav — mobile only (hidden at sm+) */}
       <nav className="bottom-nav sm:hidden" aria-label="Primary navigation">

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { AppLayout } from "@/components/app-layout";
 import { RouteErrorBoundary } from "@/components/route-error";
+import { SavedFilms } from "@/components/films/saved-films";
 import { ShelfItem } from "@/components/shelf-item";
 import { Button } from "@/components/ui/button";
 import type { SavedReflection, SavedShelfNote } from "@/lib/note-storage";
@@ -137,6 +138,7 @@ function ShelfPage() {
         ) : (
           <EmptyReflections />
         ))}
+      <SavedFilms />
     </AppLayout>
   );
 }

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { AppLayout } from "@/components/app-layout";
+import { AdminAccess } from "@/components/films/admin-access";
 import { RouteErrorBoundary } from "@/components/route-error";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,9 +11,6 @@ import {
   type EmailLogRow,
   type EmailStats,
 } from "@/lib/admin-email.functions";
-
-const ADMIN_KEY = "admin_emails_unlocked";
-const ADMIN_PIN = "QUIETLETTER";
 
 const STATUS_LABELS: Record<string, string> = {
   sent: "Sent",
@@ -54,62 +52,7 @@ export const Route = createFileRoute("/admin/emails")({
   component: AdminEmailsPage,
 });
 
-function AdminEmailsPage() {
-  const [unlocked, setUnlocked] = useState(false);
-  const [checked, setChecked] = useState(false);
-
-  useEffect(() => {
-    setUnlocked(localStorage.getItem(ADMIN_KEY) === "true");
-    setChecked(true);
-  }, []);
-
-  if (!checked) return null;
-  if (!unlocked) return <PinGate onUnlock={() => setUnlocked(true)} />;
-  return <Dashboard />;
-}
-
-function PinGate({ onUnlock }: { onUnlock: () => void }) {
-  const [pin, setPin] = useState("");
-  const [error, setError] = useState(false);
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (pin.trim().toUpperCase() === ADMIN_PIN) {
-      localStorage.setItem(ADMIN_KEY, "true");
-      onUnlock();
-    } else {
-      setError(true);
-      setPin("");
-    }
-  }
-
-  return (
-    <AppLayout className="flex min-h-[70vh] items-center justify-center pb-12">
-      <div className="paper-panel w-full max-w-sm space-y-6 p-8">
-        <div className="space-y-1">
-          <div className="stitched-label">Admin</div>
-          <h1 className="font-display text-2xl text-foreground">Email dashboard</h1>
-        </div>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="password"
-            value={pin}
-            onChange={(e) => { setPin(e.target.value); setError(false); }}
-            placeholder="Access PIN"
-            autoComplete="off"
-            className="w-full rounded-none border border-border bg-background px-4 py-3 font-label tracking-widest text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-foreground"
-          />
-          {error && (
-            <p className="text-sm text-destructive">Incorrect PIN.</p>
-          )}
-          <Button type="submit" variant="note" className="w-full min-h-11" disabled={!pin.trim()}>
-            Unlock
-          </Button>
-        </form>
-      </div>
-    </AppLayout>
-  );
-}
+function AdminEmailsPage() { return <AdminAccess><Dashboard /></AdminAccess>; }
 
 function Dashboard() {
   const [stats, setStats] = useState<EmailStats | null>(null);
@@ -118,6 +61,7 @@ function Dashboard() {
   const [page, setPage] = useState(0);
   const [statusFilter, setStatusFilter] = useState("all");
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const PAGE_SIZE = 25;
 
@@ -131,6 +75,8 @@ function Dashboard() {
       setStats(statsData);
       setRows(logData.rows);
       setTotal(logData.total);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to load emails");
     } finally {
       setLoading(false);
     }
@@ -148,12 +94,13 @@ function Dashboard() {
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
-    <AppLayout className="space-y-8 pb-12">
+    <div className="space-y-8 pb-12">
       <section className="space-y-2 py-2">
         <div className="stitched-label">Admin</div>
         <h1 className="font-display text-4xl leading-none text-foreground">Email dashboard</h1>
       </section>
 
+      {error && <p role="alert">{error}</p>}
       {/* Stats */}
       {stats && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -257,7 +204,7 @@ function Dashboard() {
       <p className="text-xs text-muted-foreground">
         Showing {rows.length} of {total} records. Recipient emails are partially masked.
       </p>
-    </AppLayout>
+    </div>
   );
 }
 
