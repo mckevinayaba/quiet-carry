@@ -1,7 +1,9 @@
 import {useRef,useState} from 'react';
+import {useHydrated} from '@tanstack/react-router';
 import type {Film} from '@/lib/films/types';
 import {Button} from '@/components/ui/button';
 export function FilmPlayer({film,onEnded}:{film:Film;onEnded?:()=>void}){
+ const hydrated=useHydrated();
  const video=useRef<HTMLVideoElement>(null);const [started,setStarted]=useState(false),[error,setError]=useState(''),[immersive,setImmersive]=useState(false),[loading,setLoading]=useState(false);
  async function play(){setStarted(true);setLoading(true);setError('');try{await video.current?.play();}catch{setError('This letter could not play. Please try again.');}finally{setLoading(false);}}
  return <div className={immersive?'film-immersive':'space-y-3'}>
@@ -10,8 +12,8 @@ export function FilmPlayer({film,onEnded}:{film:Film;onEnded?:()=>void}){
  <video ref={video} aria-label={`${film.title} film`} src={film.video_url} poster={film.poster_url} controls={started} preload="none" playsInline onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onError={()=>{setError('This letter could not load. Check your connection and try again.');setLoading(false);}} onEnded={onEnded}/>
  </div>
  <div className="flex flex-wrap items-center gap-3">
- {!started&&<Button variant="note" onClick={play}>Play this letter</Button>}
- <Button variant="paper" onClick={()=>{if(video.current)video.current.currentTime=0;void play();}}>Watch Again</Button>
+ {!started&&<Button variant="note" disabled={!hydrated} onClick={play}>Play this letter</Button>}
+ <Button variant="paper" disabled={!hydrated} onClick={()=>{if(video.current)video.current.currentTime=0;void play();}}>Watch Again</Button>
  {!immersive&&<button type="button" className="film-text-link" onClick={()=>setImmersive(true)}>Immersive viewing</button>}
  <span className="text-xs text-muted-foreground">Sound begins when you press play.</span>
  </div>
