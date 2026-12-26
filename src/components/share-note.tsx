@@ -192,6 +192,7 @@ export function ShareNote({
       {/* Panel — bottom sheet on all sizes, centered on sm+ */}
       <div
         role="dialog"
+        hidden={!open}
         aria-modal="true"
         aria-label="Send this quietly"
         className={cn(

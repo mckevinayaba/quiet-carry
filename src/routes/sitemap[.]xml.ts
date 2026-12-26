@@ -17,8 +17,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/feelings", changefreq: "weekly", priority: "0.9" },
           { path: "/collections", changefreq: "monthly", priority: "0.8" },
-          { path: "/shelf", changefreq: "weekly", priority: "0.6" },
-          { path: "/account", changefreq: "monthly", priority: "0.6" },
+          { path: "/create", changefreq: "monthly", priority: "0.8" },
           { path: "/support", changefreq: "monthly", priority: "0.7" },
         ];
 
@@ -26,7 +25,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         entries.push({ path: "/films", changefreq: "weekly", priority: "0.9" });
         for (let offset = 0; ; offset += 24) {
           const films = await publicFilms(undefined, offset);
-          for (const film of films) entries.push({ path: `/films/${film.slug}`, changefreq: "monthly", priority: "0.8" });
+          for (const film of films)
+            entries.push({ path: `/films/${film.slug}`, changefreq: "monthly", priority: "0.8" });
           if (films.length < 24) break;
         }
         const urls = entries.map((entry) =>

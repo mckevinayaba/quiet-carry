@@ -1,21 +1,10 @@
-import {
-  BookHeart,
-  BookOpen,
-  House,
-  MessageSquareHeart,
-  NotebookPen,
-  Sun,
-  UserRound,
-} from "lucide-react";
+import { BookHeart, BookOpen, House, NotebookPen, Sun, Menu, X } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
 import { FilmFooter } from "@/components/films/film-footer";
-import type { ReactNode } from "react";
-
 import { cn } from "@/lib/utils";
-import { AppModalsProvider, useAppModals } from "@/components/app-modals";
-
-// Bottom nav — 5 daily-use items. Account lives in the header.
-// Shelf access lives inside /reflect as a secondary link.
+import { studioArtwork } from "@/lib/studio";
+import { AppModalsProvider } from "@/components/app-modals";
 const bottomNavItems = [
   { to: "/", label: "Home", icon: House },
   { to: "/feelings", label: "Feelings", icon: BookHeart },
@@ -23,22 +12,19 @@ const bottomNavItems = [
   { to: "/reflect", label: "Reflect", icon: NotebookPen },
   { to: "/volume-1", label: "Volume 1", icon: BookOpen },
 ] as const;
-
-// Desktop nav — shown at sm+ breakpoint, hidden on mobile.
 const desktopNavLinks = [
   { to: "/", label: "Home" },
   { to: "/feelings", label: "Feelings" },
-  { to: "/today", label: "Today" },
+  { to: "/today", label: "Today’s Note" },
   { to: "/films", label: "Letters in Motion" },
-  { to: "/volume-1", label: "Volume 1" },
+  { to: "/collections", label: "Collections" },
+  { to: "/create", label: "Create a Note" },
   { to: "/about", label: "About" },
 ] as const;
-
 interface AppLayoutProps {
   children: ReactNode;
   className?: string;
 }
-
 export function AppLayout({ children, className }: AppLayoutProps) {
   return (
     <AppModalsProvider>
@@ -46,116 +32,93 @@ export function AppLayout({ children, className }: AppLayoutProps) {
     </AppModalsProvider>
   );
 }
-
 function AppLayoutShell({ children, className }: AppLayoutProps) {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const { openFeedback } = useAppModals();
-
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="min-h-screen pb-28">
-      <header className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 pb-3 pt-4 sm:px-6">
-        {/* Top row: brand mark */}
-        <div className="flex items-center gap-3">
-          <Link to="/" className="stitched-label max-w-[14rem] text-center text-xs sm:text-sm">
-            The Note You Needed Today
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <header className="premium-header">
+        <div className="premium-topbar">
+          <Link to="/" className="premium-brand" aria-label="The Note You Needed Today">
+            <img
+              src={studioArtwork.logo}
+              alt="The Note You Needed Today — approved stitched linen logo"
+              width={480}
+              height={480}
+            />
+            <span>
+              Words for what
+              <br />
+              you carry quietly.
+            </span>
           </Link>
-        </div>
-
-        {/* Second row: tagline + utility links (mobile-visible) */}
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-xs leading-5 text-muted-foreground">
-            Find words for what you carry quietly.
-          </p>
-          <div className="flex items-center gap-3">
+          <nav className="premium-desktop-nav" aria-label="Primary navigation">
+            {desktopNavLinks.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={
+                  (item.to === "/" ? pathname === item.to : pathname.startsWith(item.to))
+                    ? "page"
+                    : undefined
+                }
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="header-utilities">
+            <Link className="editorial-link" to="/account">
+              Account
+            </Link>
             <button
+              className="menu-button"
               type="button"
-              onClick={openFeedback}
-              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
             >
-              <MessageSquareHeart className="size-3.5" aria-hidden="true" />
-              <span className="sr-only sm:not-sr-only">Share feedback</span>
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
-            <Link
-              to="/support"
-              className="text-xs text-muted-foreground hover:text-foreground sm:hidden"
-              aria-label="Safety and Support"
-            >
-              Support
-            </Link>
-            <Link
-              to="/account"
-              aria-label="Account"
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground sm:hidden"
-            >
-              <UserRound className="size-3.5" aria-hidden="true" />
-            </Link>
           </div>
         </div>
-
-        <nav className="sm:hidden pt-2" aria-label="Letters navigation"><Link to="/films" className="film-text-link">Letters in Motion</Link></nav>
-
-        {/* Desktop nav — hidden on mobile, shown at sm+ */}
-        <nav
-          className="hidden items-center justify-between border-t border-border pt-2 sm:flex"
-          aria-label="Primary navigation"
-        >
-          <div className="flex items-center gap-0.5">
-            {desktopNavLinks.map((item) => {
-              const active =
-                item.to === "/" ? pathname === item.to : pathname.startsWith(item.to);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={cn(
-                    "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
-                    active
-                      ? "bg-primary/10 text-foreground"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-                  )}
-                  aria-current={active ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-          <Link
-            to="/account"
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
-              pathname.startsWith("/account")
-                ? "bg-primary/10 text-foreground"
-                : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-            )}
-            aria-current={pathname.startsWith("/account") ? "page" : undefined}
-          >
-            <UserRound className="size-3.5" aria-hidden="true" />
-            Account
-          </Link>
-        </nav>
+        {menuOpen && (
+          <nav id="mobile-menu" className="premium-mobile-menu" aria-label="More navigation">
+            {desktopNavLinks.map((item) => (
+              <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </Link>
+            ))}
+            <Link to="/shelf" onClick={() => setMenuOpen(false)}>
+              My Shelf
+            </Link>
+            <Link to="/support" onClick={() => setMenuOpen(false)}>
+              Safety and Support
+            </Link>
+          </nav>
+        )}
       </header>
-
-      <main className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)}>{children}</main>
-
+      <main id="main-content" className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)}>
+        {children}
+      </main>
       <FilmFooter />
-
-      {/* Bottom nav — mobile only (hidden at sm+) */}
-      <nav className="bottom-nav sm:hidden" aria-label="Primary navigation">
+      <nav className="bottom-nav sm:hidden" aria-label="Daily navigation">
         {bottomNavItems.map((item) => {
-          const active =
-            item.to === "/" ? pathname === item.to : pathname.startsWith(item.to);
+          const active = item.to === "/" ? pathname === item.to : pathname.startsWith(item.to);
           const Icon = item.icon;
-
           return (
             <Link
               key={item.to}
-              className={cn("bottom-nav-link", active && "bottom-nav-link-active")}
               to={item.to}
+              className={cn("bottom-nav-link", active && "bottom-nav-link-active")}
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
             >
-              <Icon aria-hidden="true" />
+              <Icon aria-hidden />
               <span>{item.label}</span>
             </Link>
           );

@@ -28,7 +28,10 @@ function NotFoundComponent() {
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
         <div className="mt-6">
-          <Link to="/" className="inline-flex rounded-full bg-primary px-4 py-2 text-primary-foreground">
+          <Link
+            to="/"
+            className="inline-flex rounded-full bg-primary px-4 py-2 text-primary-foreground"
+          >
             Go home
           </Link>
         </div>
@@ -84,11 +87,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Find words for what you carry quietly." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://thenoteyouneeded.today/" },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/73cc5279-72d3-43bf-be83-9679a52eff4a/id-preview-4ccdad64--42b096e9-c48d-46ed-a2cd-c1468652d462.lovable.app-1781647574924.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "The Note You Needed Today" },
       { name: "twitter:description", content: "Find words for what you carry quietly." },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/73cc5279-72d3-43bf-be83-9679a52eff4a/id-preview-4ccdad64--42b096e9-c48d-46ed-a2cd-c1468652d462.lovable.app-1781647574924.png" },
       // PWA / home-screen meta — color-scheme: light prevents browser forced dark mode
       { name: "color-scheme", content: "light" },
       { name: "theme-color", content: "#3B2A24" },
@@ -105,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Special+Elite&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,100;0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap",
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
     ],
@@ -122,11 +123,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         {PLAUSIBLE_ENABLED && PLAUSIBLE_DOMAIN ? (
-          <script
-            defer
-            data-domain={PLAUSIBLE_DOMAIN}
-            src="https://plausible.io/js/script.js"
-          />
+          <script defer data-domain={PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.js" />
         ) : null}
       </head>
       <body>
@@ -144,7 +141,7 @@ function RootComponent() {
     // Sign-in state is optional for reading the site: a failure here must
     // never take the whole page down.
     try {
-      const { data } = supabase.auth.onAuthStateChange(event => {
+      const { data } = supabase.auth.onAuthStateChange((event) => {
         if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
         void router.invalidate();
         if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();

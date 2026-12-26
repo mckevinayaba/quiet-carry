@@ -25,7 +25,7 @@ export function DailyLetterSignup() {
             Come here before you text &ldquo;I&rsquo;m fine&rdquo; again.
           </h2>
           <p className="max-w-md text-base leading-7 text-muted-foreground">
-            One quiet note each morning. No marketing. No tracking. Just the words you needed.
+            A quiet letter for your inbox. No marketing. No tracking. Just the words you needed.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export function DailyLetterSignup() {
               You are on the quiet list.
               <br />
               <span className="text-sm text-muted-foreground">
-                Check your inbox for a short confirmation.
+                Your subscription request was saved. Email delivery is not confirmed here.
               </span>
             </p>
           ) : (
@@ -45,6 +45,7 @@ export function DailyLetterSignup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
+                aria-label="Email for the quiet letter"
                 autoComplete="email"
                 required
               />
@@ -61,12 +62,13 @@ export function DailyLetterSignup() {
 
           {status === "error" ? (
             <p className="text-sm text-destructive">
-              Something did not go through. Please try again, or email thenoteyouneededtoday@gmail.com.
+              Something did not go through. Please try again, or email hello@thenoteyouneeded.today.
             </p>
           ) : null}
 
           <p className="text-xs leading-5 text-muted-foreground">
-            One email each morning. No noise. No public profile. Unsubscribe any time.
+            No noise. No public profile. Unsubscribe any time. A daily delivery schedule is not yet
+            confirmed.
           </p>
         </div>
       </div>

@@ -14,10 +14,12 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as CreateRouteImport } from './routes/create'
 import { Route as FeelingsRouteImport } from './routes/feelings'
 import { Route as FilmsRouteImport } from './routes/films'
 import { Route as GiftRouteImport } from './routes/gift'
 import { Route as NoteFramePreviewRouteImport } from './routes/note-frame-preview'
+import { Route as OgImageDotpngRouteImport } from './routes/og-image[.]png'
 import { Route as PayForwardRouteImport } from './routes/pay-forward'
 import { Route as PostcardPreviewRouteImport } from './routes/postcard-preview'
 import { Route as ReflectRouteImport } from './routes/reflect'
@@ -70,6 +72,11 @@ const CollectionsRoute = CollectionsRouteImport.update({
   path: '/collections',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CreateRoute = CreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeelingsRoute = FeelingsRouteImport.update({
   id: '/feelings',
   path: '/feelings',
@@ -88,6 +95,11 @@ const GiftRoute = GiftRouteImport.update({
 const NoteFramePreviewRoute = NoteFramePreviewRouteImport.update({
   id: '/note-frame-preview',
   path: '/note-frame-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OgImageDotpngRoute = OgImageDotpngRouteImport.update({
+  id: '/og-image.png',
+  path: '/og-image.png',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PayForwardRoute = PayForwardRouteImport.update({
@@ -231,10 +243,12 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/collections': typeof CollectionsRoute
+  '/create': typeof CreateRoute
   '/feelings': typeof FeelingsRoute
   '/films': typeof FilmsRoute
   '/gift': typeof GiftRoute
   '/note-frame-preview': typeof NoteFramePreviewRoute
+  '/og-image.png': typeof OgImageDotpngRoute
   '/pay-forward': typeof PayForwardRoute
   '/postcard-preview': typeof PostcardPreviewRoute
   '/reflect': typeof ReflectRoute
@@ -268,10 +282,12 @@ export interface FileRoutesByTo {
   '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/collections': typeof CollectionsRoute
+  '/create': typeof CreateRoute
   '/feelings': typeof FeelingsRoute
   '/films': typeof FilmsRoute
   '/gift': typeof GiftRoute
   '/note-frame-preview': typeof NoteFramePreviewRoute
+  '/og-image.png': typeof OgImageDotpngRoute
   '/pay-forward': typeof PayForwardRoute
   '/postcard-preview': typeof PostcardPreviewRoute
   '/reflect': typeof ReflectRoute
@@ -305,10 +321,12 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/collections': typeof CollectionsRoute
+  '/create': typeof CreateRoute
   '/feelings': typeof FeelingsRoute
   '/films': typeof FilmsRoute
   '/gift': typeof GiftRoute
   '/note-frame-preview': typeof NoteFramePreviewRoute
+  '/og-image.png': typeof OgImageDotpngRoute
   '/pay-forward': typeof PayForwardRoute
   '/postcard-preview': typeof PostcardPreviewRoute
   '/reflect': typeof ReflectRoute
@@ -344,10 +362,12 @@ export interface FileRouteTypes {
     | '/account'
     | '/auth'
     | '/collections'
+    | '/create'
     | '/feelings'
     | '/films'
     | '/gift'
     | '/note-frame-preview'
+    | '/og-image.png'
     | '/pay-forward'
     | '/postcard-preview'
     | '/reflect'
@@ -381,10 +401,12 @@ export interface FileRouteTypes {
     | '/account'
     | '/auth'
     | '/collections'
+    | '/create'
     | '/feelings'
     | '/films'
     | '/gift'
     | '/note-frame-preview'
+    | '/og-image.png'
     | '/pay-forward'
     | '/postcard-preview'
     | '/reflect'
@@ -417,10 +439,12 @@ export interface FileRouteTypes {
     | '/account'
     | '/auth'
     | '/collections'
+    | '/create'
     | '/feelings'
     | '/films'
     | '/gift'
     | '/note-frame-preview'
+    | '/og-image.png'
     | '/pay-forward'
     | '/postcard-preview'
     | '/reflect'
@@ -455,10 +479,12 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   AuthRoute: typeof AuthRoute
   CollectionsRoute: typeof CollectionsRoute
+  CreateRoute: typeof CreateRoute
   FeelingsRoute: typeof FeelingsRoute
   FilmsRoute: typeof FilmsRoute
   GiftRoute: typeof GiftRoute
   NoteFramePreviewRoute: typeof NoteFramePreviewRoute
+  OgImageDotpngRoute: typeof OgImageDotpngRoute
   PayForwardRoute: typeof PayForwardRoute
   PostcardPreviewRoute: typeof PostcardPreviewRoute
   ReflectRoute: typeof ReflectRoute
@@ -520,6 +546,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feelings': {
       id: '/feelings'
       path: '/feelings'
@@ -546,6 +579,13 @@ declare module '@tanstack/react-router' {
       path: '/note-frame-preview'
       fullPath: '/note-frame-preview'
       preLoaderRoute: typeof NoteFramePreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/og-image.png': {
+      id: '/og-image.png'
+      path: '/og-image.png'
+      fullPath: '/og-image.png'
+      preLoaderRoute: typeof OgImageDotpngRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pay-forward': {
@@ -756,10 +796,12 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   AuthRoute: AuthRoute,
   CollectionsRoute: CollectionsRoute,
+  CreateRoute: CreateRoute,
   FeelingsRoute: FeelingsRoute,
   FilmsRoute: FilmsRoute,
   GiftRoute: GiftRoute,
   NoteFramePreviewRoute: NoteFramePreviewRoute,
+  OgImageDotpngRoute: OgImageDotpngRoute,
   PayForwardRoute: PayForwardRoute,
   PostcardPreviewRoute: PostcardPreviewRoute,
   ReflectRoute: ReflectRoute,
