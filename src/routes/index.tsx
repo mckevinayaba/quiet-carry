@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Suspense, useEffect, useState } from "react";
-import { ArrowRight, Smartphone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowRight, ArrowUpRight, Smartphone } from "lucide-react";
 import { AppLayout } from "@/components/app-layout";
 import { useAppModals } from "@/components/app-modals";
-import { DailyLetterSignup } from "@/components/daily-letter-signup";
+import { QuietLetterForm } from "@/components/daily-letter-signup";
 import { HomepageFilm } from "@/components/films/film-feature";
 import { NoteNotFound, RouteErrorBoundary } from "@/components/route-error";
 import { StudioFormats } from "@/components/studio-formats";
@@ -12,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { featureOptions } from "@/lib/films/public.functions";
 import { categories, featuredNote, volumeOneSelarUrl } from "@/lib/note-data";
 import { VOLUME1_CONTENTS } from "@/data/volume1";
-import { studioArtwork, studioShareImage } from "@/lib/studio";
+import { sampleLetterSlug, studioArtwork, studioShareImage } from "@/lib/studio";
 import { getKeptNotes, keepNote, registerMeaningfulGuestAction } from "@/lib/note-storage";
 import { isStandalone } from "@/lib/pwa-install";
 import { trackEvent } from "@/lib/analytics";
@@ -46,64 +47,73 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 function HomePage() {
+  const { data: film } = useSuspenseQuery(featureOptions());
+  const [letterOpen, setLetterOpen] = useState(false);
   return (
-    <AppLayout className="premium-page">
-      <section className="premium-hero">
-        <div className="premium-hero-copy">
-          <p className="editorial-eyebrow">A quiet place for words</p>
-          <h1>
-            Some feelings deserve <em>more than a message.</em>
-          </h1>
-          <p>
-            Find words for what you carry quietly. Or give someone who matters a personal note, a
-            letter, a film they can keep.
-          </p>
-          <div className="hero-actions">
-            <Button asChild variant="paper">
-              <Link to="/feelings">Find the note you need</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/create">Create a personal note</Link>
-            </Button>
+    <AppLayout className="premium-page premium-home">
+      <section>
+        <div className="pm-hero on-dark">
+          <div className="pm-hero-content">
+            <h1>
+              Some feelings deserve <em>more than a message.</em>
+            </h1>
+            <p>
+              Find words for what you carry quietly. Or give someone you love a note, a deeply
+              personal letter or a cinematic film they can keep.
+            </p>
+            <div className="pm-buttons">
+              <Link className="pm-btn pm-btn-light" to="/feelings">
+                Find the note you need <ArrowRight aria-hidden />
+              </Link>
+              <Link className="pm-btn pm-btn-outline" to="/create">
+                Create a personal note <ArrowUpRight aria-hidden />
+              </Link>
+            </div>
           </div>
-          <p className="hero-footnote">A note for yourself. A little meaning for someone else.</p>
+          <div className="pm-hero-image">
+            <img
+              src={studioArtwork.envelope}
+              alt="A handmade parchment envelope sealed with burgundy MAD wax, resting on stitched midnight navy fabric"
+              width={768}
+              height={960}
+              fetchPriority="high"
+            />
+          </div>
         </div>
-        <img
-          src={studioArtwork.envelope}
-          alt="A handmade parchment envelope sealed with burgundy MAD wax, resting on stitched midnight navy fabric"
-          width={768}
-          height={960}
-          fetchPriority="high"
-        />
+        <ul className="pm-trust">
+          <li>Private by design</li>
+          <li>Your words, your approval</li>
+          <li>Made to be kept</li>
+        </ul>
       </section>
-      <Suspense fallback={<p className="text-muted-foreground">Opening Letters in Motion…</p>}>
-        <HomepageFilm />
-      </Suspense>
-      <StudioFormats />
-      <section className="studio-section">
+
+      <StudioFormats
+        filmPoster={film ? { src: film.poster_url, alt: `${film.title} film cover` } : undefined}
+      />
+
+      <HomepageFilm />
+
+      <section className="pm-section">
         <div className="section-heading">
           <div>
-            <p className="editorial-eyebrow">What are you carrying today?</p>
-            <h2>There are words for this, too.</h2>
+            <h2>What are you carrying today?</h2>
+            <p>There is a place here for the things you have not found the words for.</p>
           </div>
-          <Link className="editorial-link" to="/feelings">
-            See all feelings <ArrowRight size={16} aria-hidden />
+          <Link className="pm-btn pm-btn-text" to="/feelings">
+            See all feelings <ArrowRight aria-hidden />
           </Link>
         </div>
-        <div className="feeling-rooms">
-          {categories.slice(0, 6).map((c, i) => (
+        <div className="pm-feeling-grid">
+          {categories.slice(0, 6).map((c) => (
             <Link
               key={c.slug}
               to="/note/$categorySlug"
               params={{ categorySlug: c.slug }}
-              className="feeling-room"
+              className="pm-feeling"
             >
-              <span className="room-number">0{i + 1}</span>
-              <div>
-                <h3>{c.title}</h3>
-                <p>{c.subtitle}</p>
-              </div>
-              <ArrowRight size={18} aria-hidden />
+              <h3>{c.title}</h3>
+              <p>{c.subtitle}</p>
+              <ArrowRight size={20} aria-hidden />
             </Link>
           ))}
         </div>
@@ -112,90 +122,144 @@ function HomePage() {
           privately.
         </p>
       </section>
-      <TodayPreview />
-      <section className="volume-editorial">
-        <img
-          src={studioArtwork.collection}
-          alt="A collection of handcrafted letters tied together with twine, with a burgundy maker seal"
-          width={1024}
-          height={1024}
-          loading="lazy"
-        />
-        <div>
-          <p className="editorial-eyebrow">The collection · Volume 1</p>
-          <h2>
-            For the words you want
-            <br />
-            to keep a little longer.
-          </h2>
-          <p>15 notes across 5 chapters. Written for the weight you carry quietly.</p>
-          <ul className="volume-chapters">
-            {VOLUME1_CONTENTS.map((chapter) => (
-              <li key={chapter}>{chapter}</li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild variant="note">
+
+      <section className="pm-band">
+        <div className="pm-section pm-collection">
+          <img
+            src={studioArtwork.collection}
+            alt="A collection of handcrafted letters tied together with twine, with a burgundy maker seal"
+            width={1024}
+            height={1024}
+            loading="lazy"
+          />
+          <div>
+            <p className="editorial-eyebrow">Volume 1</p>
+            <h2>Words to return to.</h2>
+            <p>
+              Fifteen notes across five emotional chapters. A quiet collection, written to be kept
+              rather than scrolled past.
+            </p>
+            <ul className="pm-feature-list">
+              <li>15 emotional notes, five chapters and private letters</li>
+              <li>Journal prompts and quiet sharing captions</li>
+              <li>Private digital collection, no subscription</li>
+            </ul>
+            <div className="pm-buttons">
+              <span className="pm-price">R149</span>
+              <Link className="pm-btn pm-btn-primary" to="/volume-1">
+                Explore Volume 1 <ArrowRight aria-hidden />
+              </Link>
+            </div>
+            <div className="pm-collection-more">
               <a
+                className="editorial-link"
                 href={volumeOneSelarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("volume1_purchase_clicked", { source: "homepage" })}
               >
-                Get Volume 1 — R149 →
+                Get Volume 1 — R149 <ArrowUpRight size={16} aria-hidden />
               </a>
-            </Button>
-            <Button asChild variant="paper">
-              <Link to="/volume-1/preview">Read a free note</Link>
-            </Button>
+              <Link className="editorial-link" to="/volume-1/preview">
+                Read a free note <ArrowRight size={16} aria-hidden />
+              </Link>
+            </div>
+            <p className="pm-chapters">{VOLUME1_CONTENTS.join(" · ")}</p>
           </div>
-          <Link className="editorial-link" to="/volume-1">
-            Explore the collection <ArrowRight size={16} aria-hidden />
-          </Link>
         </div>
       </section>
-      <DailyLetterSignup />
-      <section className="giving-section">
-        <div>
-          <p className="editorial-eyebrow">From you, to someone</p>
-          <h2>
-            Some words are better
-            <br />
-            when they’re passed on.
-          </h2>
+
+      <section className="pm-section pm-quiet-split">
+        <article className="pm-quiet-card">
+          <h3>A note each morning.</h3>
           <p>
-            Send a free note quietly, or give Volume 1. You share it through your own chosen
-            channel.
+            Not a feed. Not a notification asking for your attention. Just a quiet letter to meet
+            you where you are.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <Link className="editorial-link" to="/pay-forward">
-              Pay a Note Forward <ArrowRight size={16} aria-hidden />
-            </Link>
-            <Link className="editorial-link" to="/gift">
-              Give Volume 1 <ArrowRight size={16} aria-hidden />
-            </Link>
-          </div>
+          {letterOpen ? (
+            <div className="pm-quiet-form">
+              <QuietLetterForm />
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="pm-btn pm-btn-outline"
+              onClick={() => setLetterOpen(true)}
+            >
+              Receive the quiet letter <ArrowRight aria-hidden />
+            </button>
+          )}
+        </article>
+        <article className="pm-quiet-card on-dark">
+          <h3>When words matter at work.</h3>
+          <p>
+            Recognition films and personal letters for people whose contributions deserve to be
+            remembered.
+          </p>
+          <Link className="pm-btn pm-btn-light" to="/organisations">
+            For organisations <ArrowRight aria-hidden />
+          </Link>
+        </article>
+      </section>
+
+      <section className="pm-final">
+        <div>
+          <h3>Imagine receiving a letter like this.</h3>
+          <p>See the private envelope experience before creating your own.</p>
         </div>
-        <ShareNote
-          noteTitle="The Note You Needed Today"
-          wallpaperLine="Find words for what you carry quietly."
-          caption="Some feelings deserve more than a message.\nFind words for what you carry quietly.\nhttps://thenoteyouneeded.today"
-          url="https://thenoteyouneeded.today"
-          context="homepage"
-        />
+        <Link
+          className="pm-btn pm-btn-primary"
+          to="/films/$slug"
+          params={{ slug: sampleLetterSlug }}
+        >
+          Open a sample letter <ArrowUpRight aria-hidden />
+        </Link>
       </section>
-      <section className="studio-enquiry">
-        <p className="editorial-eyebrow">A quiet conversation</p>
-        <h2>Something thoughtful in mind?</h2>
-        <p>
-          For general studio questions and thoughtful gifting enquiries, write to us. Please keep
-          private stories and recipient details out of your enquiry for now.
-        </p>
-        <a className="editorial-link" href="mailto:hello@thenoteyouneeded.today">
-          hello@thenoteyouneeded.today <ArrowRight size={16} aria-hidden />
-        </a>
+
+      <section className="pm-more">
+        <TodayPreview />
+        <div className="giving-section">
+          <div>
+            <p className="editorial-eyebrow">From you, to someone</p>
+            <h2>
+              Some words are better
+              <br />
+              when they’re passed on.
+            </h2>
+            <p>
+              Send a free note quietly, or give Volume 1. You share it through your own chosen
+              channel.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link className="editorial-link" to="/pay-forward">
+                Pay a Note Forward <ArrowRight size={16} aria-hidden />
+              </Link>
+              <Link className="editorial-link" to="/gift">
+                Give Volume 1 <ArrowRight size={16} aria-hidden />
+              </Link>
+            </div>
+          </div>
+          <ShareNote
+            noteTitle="The Note You Needed Today"
+            wallpaperLine="Find words for what you carry quietly."
+            caption="Some feelings deserve more than a message.\nFind words for what you carry quietly.\nhttps://thenoteyouneeded.today"
+            url="https://thenoteyouneeded.today"
+            context="homepage"
+          />
+        </div>
+        <div className="studio-enquiry">
+          <p className="editorial-eyebrow">A quiet conversation</p>
+          <h2>Something thoughtful in mind?</h2>
+          <p>
+            For general studio questions and thoughtful gifting enquiries, write to us. Please keep
+            private stories and recipient details out of your enquiry for now.
+          </p>
+          <a className="editorial-link" href="mailto:hello@thenoteyouneeded.today">
+            hello@thenoteyouneeded.today <ArrowRight size={16} aria-hidden />
+          </a>
+        </div>
+        <AddToPhone />
       </section>
-      <AddToPhone />
     </AppLayout>
   );
 }
@@ -215,7 +279,7 @@ function TodayPreview() {
     setMessage("Kept privately in your Shelf.");
   };
   return (
-    <section className="today-editorial">
+    <div className="today-editorial">
       <div>
         <p className="editorial-eyebrow">Today’s Note</p>
         <h2>
@@ -265,7 +329,7 @@ function TodayPreview() {
           </p>
         )}
       </article>
-    </section>
+    </div>
   );
 }
 function AddToPhone() {
@@ -275,12 +339,12 @@ function AddToPhone() {
     setStandalone(isStandalone());
   }, []);
   return standalone ? null : (
-    <section className="phone-invitation">
+    <div className="phone-invitation">
       <Smartphone size={22} aria-hidden />
       <p>Keep this quiet place close. Add The Note to your phone.</p>
       <Button variant="paper" onClick={openInstallPrompt}>
         Add to phone
       </Button>
-    </section>
+    </div>
   );
 }

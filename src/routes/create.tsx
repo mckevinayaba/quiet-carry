@@ -3,8 +3,14 @@ import { AppLayout } from "@/components/app-layout";
 import { StudioFormats } from "@/components/studio-formats";
 import { studioArtwork, studioShareImage } from "@/lib/studio";
 import { Button } from "@/components/ui/button";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { NoteNotFound, RouteErrorBoundary } from "@/components/route-error";
+import { featureOptions } from "@/lib/films/public.functions";
 
 export const Route = createFileRoute("/create")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(featureOptions()),
+  notFoundComponent: NoteNotFound,
+  errorComponent: RouteErrorBoundary,
   head: () => ({
     links: [{ rel: "canonical", href: "https://thenoteyouneeded.today/create" }],
     meta: [
@@ -30,6 +36,7 @@ export const Route = createFileRoute("/create")({
   component: CreatePage,
 });
 function CreatePage() {
+  const { data: film } = useSuspenseQuery(featureOptions());
   return (
     <AppLayout className="premium-page">
       <section className="studio-intro">
@@ -59,7 +66,10 @@ function CreatePage() {
           fetchPriority="high"
         />
       </section>
-      <StudioFormats introduction />
+      <StudioFormats
+        introduction
+        filmPoster={film ? { src: film.poster_url, alt: `${film.title} film cover` } : undefined}
+      />
       <section className="studio-process">
         <p className="editorial-eyebrow">Made with care, not in a hurry</p>
         <h2>A little conversation before we create.</h2>

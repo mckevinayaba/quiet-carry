@@ -1,4 +1,4 @@
-import { BookHeart, BookOpen, House, NotebookPen, Sun, Menu, X } from "lucide-react";
+import { ArrowUpRight, BookHeart, BookOpen, House, NotebookPen, Sun, Menu, X } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { FilmFooter } from "@/components/films/film-footer";
@@ -15,11 +15,17 @@ const bottomNavItems = [
 const desktopNavLinks = [
   { to: "/", label: "Home" },
   { to: "/feelings", label: "Feelings" },
-  { to: "/today", label: "Today’s Note" },
   { to: "/films", label: "Letters in Motion" },
   { to: "/collections", label: "Collections" },
+  { to: "/organisations", label: "For organisations" },
+] as const;
+const menuOnlyLinks = [
+  { to: "/today", label: "Today’s Note" },
   { to: "/create", label: "Create a Note" },
   { to: "/about", label: "About" },
+  { to: "/account", label: "Account" },
+  { to: "/shelf", label: "My Shelf" },
+  { to: "/support", label: "Safety and Support" },
 ] as const;
 interface AppLayoutProps {
   children: ReactNode;
@@ -36,23 +42,18 @@ function AppLayoutShell({ children, className }: AppLayoutProps) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <div className="min-h-screen pb-28">
+    <div className="min-h-screen">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
       <header className="premium-header">
         <div className="premium-topbar">
           <Link to="/" className="premium-brand" aria-label="The Note You Needed Today">
-            <img
-              src={studioArtwork.logo}
-              alt="The Note You Needed Today — approved stitched linen logo"
-              width={480}
-              height={480}
-            />
+            <img src={studioArtwork.logo} alt="" width={480} height={480} />
             <span>
-              Words for what
+              The Note You
               <br />
-              you carry quietly.
+              Needed Today
             </span>
           </Link>
           <nav className="premium-desktop-nav" aria-label="Primary navigation">
@@ -71,8 +72,11 @@ function AppLayoutShell({ children, className }: AppLayoutProps) {
             ))}
           </nav>
           <div className="header-utilities">
-            <Link className="editorial-link" to="/account">
+            <Link className="header-account" to="/account">
               Account
+            </Link>
+            <Link className="pm-btn pm-btn-primary" to="/create">
+              Create a Note <ArrowUpRight aria-hidden />
             </Link>
             <button
               className="menu-button"
@@ -88,17 +92,11 @@ function AppLayoutShell({ children, className }: AppLayoutProps) {
         </div>
         {menuOpen && (
           <nav id="mobile-menu" className="premium-mobile-menu" aria-label="More navigation">
-            {desktopNavLinks.map((item) => (
+            {[...desktopNavLinks, ...menuOnlyLinks].map((item) => (
               <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}>
                 {item.label}
               </Link>
             ))}
-            <Link to="/shelf" onClick={() => setMenuOpen(false)}>
-              My Shelf
-            </Link>
-            <Link to="/support" onClick={() => setMenuOpen(false)}>
-              Safety and Support
-            </Link>
           </nav>
         )}
       </header>

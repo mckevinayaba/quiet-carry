@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Play } from "lucide-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { featureOptions } from "@/lib/films/public.functions";
 import { FilmPlayer } from "./film-player";
@@ -37,7 +38,43 @@ export function FilmEditorial({ film }: { film: Film }) {
     </section>
   );
 }
+function FilmPanel({ film }: { film: Film }) {
+  return (
+    <section className="pm-film-panel on-dark" aria-labelledby="home-film-heading">
+      <div className="pm-film-art">
+        <FilmPlayer film={film} overlay />
+      </div>
+      <div className="pm-film-info">
+        <p className="editorial-eyebrow">Letters in Motion</p>
+        <h2 id="home-film-heading">{film.title}</h2>
+        {film.slug === "somewhere-this-christmas" ? (
+          <>
+            <p>
+              Somewhere today, someone is experiencing the Christmas they always dreamed of.
+              Somewhere else, someone is wishing they could have just one Christmas from the past.
+            </p>
+            <p>This letter is for both of them.</p>
+          </>
+        ) : (
+          <p>{film.dedication}</p>
+        )}
+        <div className="pm-buttons">
+          <Link className="pm-btn pm-btn-light" to="/films/$slug" params={{ slug: film.slug }}>
+            Watch the letter <Play aria-hidden fill="currentColor" />
+          </Link>
+          <Link className="pm-btn pm-btn-outline" to="/films">
+            Explore the films
+          </Link>
+        </div>
+        <div className="pm-film-extra">
+          <FilmShare film={film} label="Send This to Someone" />
+          <span>Sound begins when you press play.</span>
+        </div>
+      </div>
+    </section>
+  );
+}
 export function HomepageFilm() {
   const { data } = useSuspenseQuery(featureOptions());
-  return data ? <FilmEditorial film={data} /> : null;
+  return data ? <FilmPanel film={data} /> : null;
 }

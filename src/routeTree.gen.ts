@@ -20,6 +20,7 @@ import { Route as FilmsRouteImport } from './routes/films'
 import { Route as GiftRouteImport } from './routes/gift'
 import { Route as NoteFramePreviewRouteImport } from './routes/note-frame-preview'
 import { Route as OgImageDotpngRouteImport } from './routes/og-image[.]png'
+import { Route as OrganisationsRouteImport } from './routes/organisations'
 import { Route as PayForwardRouteImport } from './routes/pay-forward'
 import { Route as PostcardPreviewRouteImport } from './routes/postcard-preview'
 import { Route as ReflectRouteImport } from './routes/reflect'
@@ -100,6 +101,11 @@ const NoteFramePreviewRoute = NoteFramePreviewRouteImport.update({
 const OgImageDotpngRoute = OgImageDotpngRouteImport.update({
   id: '/og-image.png',
   path: '/og-image.png',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganisationsRoute = OrganisationsRouteImport.update({
+  id: '/organisations',
+  path: '/organisations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PayForwardRoute = PayForwardRouteImport.update({
@@ -249,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/gift': typeof GiftRoute
   '/note-frame-preview': typeof NoteFramePreviewRoute
   '/og-image.png': typeof OgImageDotpngRoute
+  '/organisations': typeof OrganisationsRoute
   '/pay-forward': typeof PayForwardRoute
   '/postcard-preview': typeof PostcardPreviewRoute
   '/reflect': typeof ReflectRoute
@@ -288,6 +295,7 @@ export interface FileRoutesByTo {
   '/gift': typeof GiftRoute
   '/note-frame-preview': typeof NoteFramePreviewRoute
   '/og-image.png': typeof OgImageDotpngRoute
+  '/organisations': typeof OrganisationsRoute
   '/pay-forward': typeof PayForwardRoute
   '/postcard-preview': typeof PostcardPreviewRoute
   '/reflect': typeof ReflectRoute
@@ -327,6 +335,7 @@ export interface FileRoutesById {
   '/gift': typeof GiftRoute
   '/note-frame-preview': typeof NoteFramePreviewRoute
   '/og-image.png': typeof OgImageDotpngRoute
+  '/organisations': typeof OrganisationsRoute
   '/pay-forward': typeof PayForwardRoute
   '/postcard-preview': typeof PostcardPreviewRoute
   '/reflect': typeof ReflectRoute
@@ -368,6 +377,7 @@ export interface FileRouteTypes {
     | '/gift'
     | '/note-frame-preview'
     | '/og-image.png'
+    | '/organisations'
     | '/pay-forward'
     | '/postcard-preview'
     | '/reflect'
@@ -407,6 +417,7 @@ export interface FileRouteTypes {
     | '/gift'
     | '/note-frame-preview'
     | '/og-image.png'
+    | '/organisations'
     | '/pay-forward'
     | '/postcard-preview'
     | '/reflect'
@@ -445,6 +456,7 @@ export interface FileRouteTypes {
     | '/gift'
     | '/note-frame-preview'
     | '/og-image.png'
+    | '/organisations'
     | '/pay-forward'
     | '/postcard-preview'
     | '/reflect'
@@ -485,6 +497,7 @@ export interface RootRouteChildren {
   GiftRoute: typeof GiftRoute
   NoteFramePreviewRoute: typeof NoteFramePreviewRoute
   OgImageDotpngRoute: typeof OgImageDotpngRoute
+  OrganisationsRoute: typeof OrganisationsRoute
   PayForwardRoute: typeof PayForwardRoute
   PostcardPreviewRoute: typeof PostcardPreviewRoute
   ReflectRoute: typeof ReflectRoute
@@ -586,6 +599,13 @@ declare module '@tanstack/react-router' {
       path: '/og-image.png'
       fullPath: '/og-image.png'
       preLoaderRoute: typeof OgImageDotpngRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organisations': {
+      id: '/organisations'
+      path: '/organisations'
+      fullPath: '/organisations'
+      preLoaderRoute: typeof OrganisationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pay-forward': {
@@ -802,6 +822,7 @@ const rootRouteChildren: RootRouteChildren = {
   GiftRoute: GiftRoute,
   NoteFramePreviewRoute: NoteFramePreviewRoute,
   OgImageDotpngRoute: OgImageDotpngRoute,
+  OrganisationsRoute: OrganisationsRoute,
   PayForwardRoute: PayForwardRoute,
   PostcardPreviewRoute: PostcardPreviewRoute,
   ReflectRoute: ReflectRoute,

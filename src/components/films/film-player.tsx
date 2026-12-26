@@ -1,8 +1,18 @@
 import { useRef, useState } from "react";
+import { Play } from "lucide-react";
 import { useHydrated } from "@tanstack/react-router";
 import type { Film } from "@/lib/films/types";
 import { Button } from "@/components/ui/button";
-export function FilmPlayer({ film, onEnded }: { film: Film; onEnded?: () => void }) {
+export function FilmPlayer({
+  film,
+  onEnded,
+  overlay = false,
+}: {
+  film: Film;
+  onEnded?: () => void;
+  /** Shows one round play button over the cover instead of the row of controls. */
+  overlay?: boolean;
+}) {
   const hydrated = useHydrated();
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false),
@@ -45,8 +55,19 @@ export function FilmPlayer({ film, onEnded }: { film: Film; onEnded?: () => void
           }}
           onEnded={onEnded}
         />
+        {overlay && !started && (
+          <button
+            type="button"
+            className="pm-play"
+            aria-label={`Play ${film.title}`}
+            disabled={!hydrated}
+            onClick={play}
+          >
+            <Play aria-hidden fill="currentColor" />
+          </button>
+        )}
       </div>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className={overlay ? "hidden" : "flex flex-wrap items-center gap-3"}>
         {!started && (
           <Button variant="note" disabled={!hydrated} onClick={play}>
             Play this letter
@@ -70,7 +91,7 @@ export function FilmPlayer({ film, onEnded }: { film: Film; onEnded?: () => void
         <span className="text-xs text-muted-foreground">Sound begins when you press play.</span>
       </div>
       {loading && (
-        <p role="status" className="text-sm text-muted-foreground">
+        <p role="status" className={overlay ? "text-sm" : "text-sm text-muted-foreground"}>
           Loading your letter…
         </p>
       )}

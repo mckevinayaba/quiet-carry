@@ -22,3 +22,9 @@
 - [x] Apply approved stitched artwork, premium stationery colours and truthful confirmation wording.
 - [x] Use the full brand name on both existing email send paths, without changing delivery or unsubscribe handling.
 - [x] Verify desktop and 320/390px rendering, blocked-image readability, plain text, public PNG, build checks and security review; no email sent.
+
+# Homepage matched to the owner's sample design
+
+- [x] Rebuild header, homepage flow and footer to follow the seven supplied screenshots, keeping all existing content.
+- [x] Add the enquiry-only "For organisations" page the design links to.
+- [x] Verify five screen sizes, film playback, letter signup reveal, saving, sharing, menus and existing pages.
