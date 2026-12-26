@@ -1,32 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { studioArtwork, studioFormats } from "@/lib/studio";
-
-const cardArt = {
-  "personal-note": {
-    kind: "is-note",
-    src: studioArtwork.stationery,
-    alt: "Hand-stitched stationery",
-  },
-  "words-in-motion": {
-    kind: "is-film",
-    src: studioArtwork.collection,
-    alt: "Handcrafted letters from the studio",
-  },
-  "signature-film": {
-    kind: "is-signature",
-    src: studioArtwork.envelope,
-    alt: "A sealed parchment envelope with a burgundy wax seal",
-  },
-} as const;
+import { studioFormats } from "@/lib/studio";
+import { ArtworkPreview } from "@/components/artwork-preview";
 
 export function StudioFormats({
   introduction = false,
-  filmPoster,
+  sampleFilm,
 }: {
   introduction?: boolean;
-  /** Current cover of the public feature film, when one is published. */
-  filmPoster?: { src: string; alt: string } | undefined;
+  /** A verified public sample, independent of seasonal homepage featuring. */
+  sampleFilm?: { title: string; slug: string; poster_url: string } | null | undefined;
 }) {
   return (
     <section
@@ -60,20 +43,17 @@ export function StudioFormats({
       )}
       <div className="pm-studio-grid">
         {studioFormats.map((format) => {
-          const art =
-            format.id === "words-in-motion" && filmPoster
-              ? { ...cardArt[format.id], ...filmPoster }
-              : cardArt[format.id];
           return (
             <article key={format.id} className="pm-service" id={format.id}>
-              <div className={`pm-service-image ${art.kind}`}>
-                <img src={art.src} alt={art.alt} loading="lazy" width={640} height={640} />
-                {format.id === "personal-note" && (
-                  <p className="pm-paper-words" aria-hidden>
-                    You matter more
-                    <br />
-                    than you know.
-                  </p>
+              <div className="pm-service-image">
+                {sampleFilm ? (
+                  <ArtworkPreview
+                    src={sampleFilm.poster_url}
+                    alt={`${sampleFilm.title} — complete branded public letter cover, with stitched fabric, parchment, flowers, MAD signature and website`}
+                    title={`${format.name} public sample`}
+                  />
+                ) : (
+                  <p className="artwork-unavailable">No public sample is currently available.</p>
                 )}
               </div>
               <div className="pm-service-body">
@@ -90,6 +70,25 @@ export function StudioFormats({
                   </>
                 ) : (
                   <p>{format.summary}</p>
+                )}
+                {sampleFilm && (
+                  <div className="studio-sample-links">
+                    <p>
+                      Public studio sample · {sampleFilm.title}
+                      <br />
+                      Not a private customer commission.
+                    </p>
+                    <Link
+                      className="editorial-link"
+                      to="/films/$slug"
+                      params={{ slug: sampleFilm.slug }}
+                    >
+                      {format.id === "personal-note"
+                        ? "Read the complete sample letter"
+                        : "Watch the public sample film"}
+                      <ArrowUpRight size={16} aria-hidden />
+                    </Link>
+                  </div>
                 )}
                 <div className="pm-service-meta">
                   <span className="pm-price">{format.price}</span>

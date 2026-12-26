@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight, Smartphone } from "lucide-react";
 import { AppLayout } from "@/components/app-layout";
 import { useAppModals } from "@/components/app-modals";
@@ -13,7 +12,12 @@ import { Button } from "@/components/ui/button";
 import { featureOptions } from "@/lib/films/public.functions";
 import { categories, featuredNote, volumeOneSelarUrl } from "@/lib/note-data";
 import { VOLUME1_CONTENTS } from "@/data/volume1";
-import { sampleLetterSlug, studioArtwork, studioShareImage } from "@/lib/studio";
+import {
+  sampleLetterSlug,
+  studioArtwork,
+  studioShareImage,
+  studioPublicSample,
+} from "@/lib/studio";
 import { getKeptNotes, keepNote, registerMeaningfulGuestAction } from "@/lib/note-storage";
 import { isStandalone } from "@/lib/pwa-install";
 import { trackEvent } from "@/lib/analytics";
@@ -47,7 +51,7 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 function HomePage() {
-  const { data: film } = useSuspenseQuery(featureOptions());
+  const sampleFilm = studioPublicSample;
   const [letterOpen, setLetterOpen] = useState(false);
   return (
     <AppLayout className="premium-page premium-home">
@@ -87,9 +91,7 @@ function HomePage() {
         </ul>
       </section>
 
-      <StudioFormats
-        filmPoster={film ? { src: film.poster_url, alt: `${film.title} film cover` } : undefined}
-      />
+      <StudioFormats sampleFilm={sampleFilm} />
 
       <HomepageFilm />
 

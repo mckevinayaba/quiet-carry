@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppLayout } from "@/components/app-layout";
+import { ArtworkPreview } from "@/components/artwork-preview";
 import { StudioFormats } from "@/components/studio-formats";
-import { studioArtwork, studioShareImage } from "@/lib/studio";
+import { studioShareImage, studioPublicSample } from "@/lib/studio";
 import { Button } from "@/components/ui/button";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { NoteNotFound, RouteErrorBoundary } from "@/components/route-error";
 import { featureOptions } from "@/lib/films/public.functions";
 
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/create")({
   component: CreatePage,
 });
 function CreatePage() {
-  const { data: film } = useSuspenseQuery(featureOptions());
+  const sampleFilm = studioPublicSample;
   return (
     <AppLayout className="premium-page">
       <section className="studio-intro">
@@ -58,18 +58,14 @@ function CreatePage() {
             </a>
           </Button>
         </div>
-        <img
-          src={studioArtwork.stationery}
-          alt="Signature parchment stationery with stitched details and the MAD maker seal"
-          width={1024}
-          height={1024}
-          fetchPriority="high"
+        <ArtworkPreview
+          src={sampleFilm.poster_url}
+          alt={`${sampleFilm.title} complete branded public cover`}
+          title="Personal studio public letter"
+          eager
         />
       </section>
-      <StudioFormats
-        introduction
-        filmPoster={film ? { src: film.poster_url, alt: `${film.title} film cover` } : undefined}
-      />
+      <StudioFormats introduction sampleFilm={sampleFilm} />
       <section className="studio-process">
         <p className="editorial-eyebrow">Made with care, not in a hurry</p>
         <h2>A little conversation before we create.</h2>

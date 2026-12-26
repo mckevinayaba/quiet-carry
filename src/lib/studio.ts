@@ -1,3 +1,4 @@
+import publicCover from "@/assets/public-christmas-letter-cover.asset.json";
 import logo from "@/assets/brand-logo.asset.json";
 import badge from "@/assets/brand-badge.asset.json";
 import envelope from "@/assets/sealed-envelope.asset.json";
@@ -61,3 +62,10 @@ export const studioFormats = [
 ] as const;
 // The permanent public letter used wherever the site offers a sample to open.
 export const sampleLetterSlug = "somewhere-this-christmas";
+
+// Approved public sample artwork, not a private commissioned portfolio.
+export const studioPublicSample = {
+  title: "Somewhere, This Christmas",
+  slug: sampleLetterSlug,
+  poster_url: publicCover.url,
+};

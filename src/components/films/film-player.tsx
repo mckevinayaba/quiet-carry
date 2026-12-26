@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { useHydrated } from "@tanstack/react-router";
 import type { Film } from "@/lib/films/types";
+import { ArtworkPreview } from "@/components/artwork-preview";
 import { Button } from "@/components/ui/button";
 export function FilmPlayer({
   film,
@@ -67,6 +68,12 @@ export function FilmPlayer({
           </button>
         )}
       </div>
+      <ArtworkPreview
+        compact
+        src={film.poster_url}
+        alt={`${film.title} complete original cover`}
+        title={`${film.title} cover`}
+      />
       <div className={overlay ? "hidden" : "flex flex-wrap items-center gap-3"}>
         {!started && (
           <Button variant="note" disabled={!hydrated} onClick={play}>

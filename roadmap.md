@@ -28,3 +28,9 @@
 - [x] Rebuild header, homepage flow and footer to follow the seven supplied screenshots, keeping all existing content.
 - [x] Add the enquiry-only "For organisations" page the design links to.
 - [x] Verify five screen sizes, film playback, letter signup reveal, saving, sharing, menus and existing pages.
+
+# Complete artwork presentation
+
+- [x] Replace cropped service images and text overlays with complete approved public artwork.
+- [x] Add accessible artwork enlargement and public film options without changing enquiries or availability.
+- [x] Apply contain styling to artwork elsewhere and verify desktop/mobile presentation and film playback; do not publish.

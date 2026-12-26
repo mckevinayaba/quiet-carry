@@ -509,7 +509,7 @@
   width: 59px;
   height: 59px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .premium-brand span {
   font-family: var(--font-display);
@@ -788,7 +788,7 @@ button:focus-visible {
   position: absolute;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: 50% 51%;
 }
 .pm-trust {
@@ -834,33 +834,78 @@ button:focus-visible {
   border-color: var(--accent);
 }
 .pm-service-image {
-  height: 255px;
-  overflow: hidden;
   position: relative;
   background: var(--secondary);
 }
-.pm-service-image img {
+.artwork-preview-trigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: zoom-in;
+  color: var(--foreground);
+}
+.artwork-square {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--studio-navy);
+}
+.artwork-square img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
-.pm-service-image.is-note img {
-  object-position: center 27%;
+.artwork-preview-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font-size: 0.8rem;
+  background: var(--secondary);
 }
-.pm-service-image.is-film img {
-  object-position: center 45%;
+.artwork-preview-trigger:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
 }
-.pm-service-image.is-signature img {
-  object-position: 50% 54%;
+.artwork-dialog {
+  width: calc(100vw - 24px);
+  max-width: 1100px;
+  max-height: 92dvh;
+  padding: 24px;
+  overflow: hidden;
 }
-.pm-paper-words {
-  position: absolute;
-  inset: 19% 16% auto;
-  text-align: center;
-  color: var(--foreground);
-  font-family: var(--font-note);
-  font-size: 26px;
-  line-height: 1.15;
+.artwork-large-scroll {
+  overflow: auto;
+  max-height: 70dvh;
+  background: var(--studio-navy);
+}
+.artwork-large-scroll img {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  object-fit: contain;
+}
+.studio-sample-links {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.studio-sample-links .editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+.artwork-unavailable {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 24px;
 }
 .pm-service-body {
   padding: 24px 24px 25px;
@@ -1061,8 +1106,8 @@ button:focus-visible {
 }
 .pm-collection > img {
   width: 100%;
-  max-height: 410px;
-  object-fit: cover;
+  aspect-ratio: 1;
+  object-fit: contain;
   border-radius: 7px;
 }
 .pm-collection .editorial-eyebrow {
@@ -1360,7 +1405,7 @@ button:focus-visible {
 .org-page img {
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 7px;
 }
 .process-columns {
@@ -1436,9 +1481,6 @@ button:focus-visible {
   }
   .pm-service-body {
     padding: 20px;
-  }
-  .pm-service-image {
-    height: 190px;
   }
 }
 @media (max-width: 900px) {
@@ -1608,9 +1650,6 @@ button:focus-visible {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  .pm-service-image {
-    height: 210px;
-  }
   .pm-service-body {
     padding: 20px;
   }
@@ -1649,9 +1688,6 @@ button:focus-visible {
   .pm-collection {
     grid-template-columns: 1fr;
     gap: 25px;
-  }
-  .pm-collection > img {
-    max-height: 275px;
   }
   .pm-quiet-split {
     grid-template-columns: 1fr;
