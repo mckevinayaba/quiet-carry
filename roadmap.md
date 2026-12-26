@@ -7,3 +7,9 @@
 - [x] Add film library, detail page, homepage feature, playback and sharing.
 - [x] Add private film saves, navigation and search previews.
 - [x] Verify rules, security, playback and existing core flows; apply package security update.
+
+# Premium studio planning
+
+- [x] Record confirmed prices, request-only launch, no public capacity number and privacy approval gate in the plan and memory.
+- [ ] Obtain owner approval of the plan before implementation.
+- [ ] Obtain owner approval of privacy, terms and retention wording before opening real commission intake.
