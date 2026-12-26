@@ -23,9 +23,9 @@ Planning only until approval. No schema changes, uploads to public storage, chec
 6. Repair public sharing artwork using approved imagery. No public metadata for private paths. Review the visual preview before proceeding.
 
 ## Phase 2 — Real request intake, studio desk and approval
-1. Use the confirmed R129/R199/R349 launch prices; confirm operating capacity, turnaround, privacy/terms/retention and payment approach. Verify sign-in and operational email delivery independently.
+1. Use the confirmed R129/R199/R349 launch prices; confirm operating capacity, turnaround, privacy/terms/retention. Custom commissions launch as requests only, as confirmed by the owner. Verify sign-in and operational email delivery independently.
 2. Add server-authoritative products and prices, signed-in four-step intake, transactional deduplicated submission, genuine reference and /account/commissions. Never put brief text in browser storage, URLs, logs or metadata. Keep inputs transient and warn before losing unsent work. Promotional consent remains separate and off by default.
-3. First accept request only: studio confirms acceptance, quote, due date and next action before payment. No payment controls until approved configuration exists. Reuse Volume 1 Selar unchanged.
+3. Accept requests only: studio confirms acceptance, quote, due date and next action. No checkout, payment collection or manual payment-verification controls at initial launch; payment activation needs separate owner approval. Reuse Volume 1 Selar unchanged.
 4. Add protected /admin/commissions with real counts/paginated queues, order details, quote/due-date management, rejection/cancellation, audited manual payment verification where approved, draft versions and explicit customer approval/change requests.
 5. Enforce a server-side transition map. Production requires verified payment and approval of the current exact version. A new substantive draft clears approval. Model unsupported refund operations as requests only, not completed refunds.
 6. Send operational notifications only after delivery verification; generic subjects, no private story. On mail failure retain the on-screen reference and record failure truthfully.
@@ -55,7 +55,7 @@ Audit current redemption rules, buyer code mapping and reader content delivery. 
 - Shared layout/tokens can affect every existing page: regression review before release.
 - Film feature expiration must not make the permanent film disappear.
 - Mail enqueue is not delivery; check confirmation, unsubscribe and actual morning process before promises.
-- Payment setup, scope/capacity and privacy/retention are owner decisions. No fabricated policies, availability or bank details.
+- Scope/capacity and privacy/retention remain owner decisions; payment setup is deferred. No fabricated policies, availability or bank details.
 - Bearer recipient links can be forwarded; revoke/expire on the server and serve only the final authorized package.
 - Purchase access migration is separate from the visual refresh and must not strand existing customers.
 
