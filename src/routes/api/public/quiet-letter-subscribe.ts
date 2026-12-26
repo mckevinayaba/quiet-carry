@@ -8,7 +8,7 @@ import { createClient } from "@supabase/supabase-js";
 import { createFileRoute } from "@tanstack/react-router";
 import { TEMPLATES } from "@/lib/email-templates/registry";
 
-const SITE_NAME = "quiet-words-today";
+const SITE_NAME = "The Note You Needed Today";
 const SENDER_DOMAIN = "notify.thenoteyouneeded.today";
 const FROM_DOMAIN = "thenoteyouneeded.today";
 const TEMPLATE_NAME = "quiet-letter-confirmation";

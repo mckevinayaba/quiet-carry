@@ -16,3 +16,9 @@
 - [ ] Obtain owner visual-preview approval before proceeding to commission operations.
 - [ ] Obtain owner approval of privacy, terms and retention wording before opening real commission intake.
 - [ ] Commission intake, studio operations and private recipient delivery wait for the two approvals above; payment activation remains separately deferred.
+
+# Branded confirmation email
+
+- [x] Apply approved stitched artwork, premium stationery colours and truthful confirmation wording.
+- [x] Use the full brand name on both existing email send paths, without changing delivery or unsubscribe handling.
+- [x] Verify desktop and 320/390px rendering, blocked-image readability, plain text, public PNG, build checks and security review; no email sent.
