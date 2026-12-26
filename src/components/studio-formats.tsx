@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { studioFormats } from "@/lib/studio";
+import { studioArtwork, studioFormats } from "@/lib/studio";
 import { ArtworkPreview } from "@/components/artwork-preview";
 
 export function StudioFormats({
@@ -43,13 +43,32 @@ export function StudioFormats({
       )}
       <div className="pm-studio-grid">
         {studioFormats.map((format) => {
+          const art =
+            format.id === "personal-note"
+              ? {
+                  src: studioArtwork.stationery,
+                  alt: "Original stitched Personal Note stationery with parchment, flowers, MAD signature and website",
+                  message: "You matter more\nthan you know.",
+                }
+              : format.id === "signature-film"
+                ? {
+                    src: studioArtwork.envelope,
+                    alt: "Original sealed parchment envelope with flowers and a burgundy MAD wax seal",
+                  }
+                : sampleFilm
+                  ? {
+                      src: sampleFilm.poster_url,
+                      alt: `${sampleFilm.title} — complete branded public letter cover`,
+                    }
+                  : null;
           return (
             <article key={format.id} className="pm-service" id={format.id}>
               <div className="pm-service-image">
-                {sampleFilm ? (
+                {art ? (
                   <ArtworkPreview
-                    src={sampleFilm.poster_url}
-                    alt={`${sampleFilm.title} — complete branded public letter cover, with stitched fabric, parchment, flowers, MAD signature and website`}
+                    src={art.src}
+                    alt={art.alt}
+                    {...("message" in art ? { message: art.message } : {})}
                     title={`${format.name} public sample`}
                   />
                 ) : (
@@ -74,7 +93,8 @@ export function StudioFormats({
                 {sampleFilm && (
                   <div className="studio-sample-links">
                     <p>
-                      Public studio sample · {sampleFilm.title}
+                      Public {format.id === "personal-note" ? "letter" : "film"} sample ·{" "}
+                      {sampleFilm.title}
                       <br />
                       Not a private customer commission.
                     </p>

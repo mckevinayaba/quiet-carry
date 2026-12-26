@@ -15,12 +15,15 @@ export function ArtworkPreview({
   title,
   eager = false,
   compact = false,
+  message,
 }: {
   src: string;
   alt: string;
   title: string;
   eager?: boolean;
   compact?: boolean;
+  /** Restore only the existing Personal Note sample wording, not invented branding. */
+  message?: string;
 }) {
   const hydrated = useHydrated();
   return (
@@ -42,6 +45,7 @@ export function ArtworkPreview({
                 loading={eager ? "eager" : "lazy"}
                 fetchPriority={eager ? "high" : "auto"}
               />
+              {message && <span className="artwork-sample-message">{message}</span>}
             </span>
           )}
           <span className="artwork-preview-caption">
@@ -60,7 +64,10 @@ export function ArtworkPreview({
           role="region"
           aria-label="Complete artwork"
         >
-          <img src={src} alt={alt} width={1080} height={1080} />
+          <div className="artwork-large-sheet">
+            <img src={src} alt={alt} width={1080} height={1080} />
+            {message && <span className="artwork-sample-message">{message}</span>}
+          </div>
         </div>
       </DialogContent>
     </Dialog>
