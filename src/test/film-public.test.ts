@@ -53,6 +53,23 @@ test("the newest published letter leads the homepage with its date and opening w
   assert.ok(html.indexOf("Previous Letters") > title);
   assert.match(html, /Somewhere, This Christmas/);
 });
+test("an older letter added later joins Previous Letters without replacing the newest", async () => {
+  const html = await (await fetch(`${origin}/`)).text();
+  assert.ok(html.indexOf("When the One Who Always Has Words Has None</h1>") > 0);
+  const previous = html.indexOf("Previous Letters");
+  const remembers = html.indexOf("I Hope Someone Remembers", previous);
+  assert.ok(previous > 0 && remembers > previous);
+  assert.ok(html.indexOf("Somewhere, This Christmas", previous) > remembers);
+  const page = await (await fetch(`${origin}/films/i-hope-someone-remembers`)).text();
+  assert.match(page, /Originally written on (<!-- -->)?<time[^>]*>26 December 2026/);
+  assert.match(page, /DATE: The day you remember that you matter, too\./);
+  const film = await fetch(`${origin}/api/films/i-hope-someone-remembers/download`, {
+    headers: { Range: "bytes=0-31" },
+  });
+  assert.equal(film.status, 206);
+  assert.match(film.headers.get("content-range") ?? "", /\/7743814$/);
+  await film.arrayBuffer();
+});
 test("unknown media paths never expose files", async () => {
   const r = await fetch(`${origin}/api/films/somewhere-this-christmas/secret`);
   assert.equal(r.status, 404);

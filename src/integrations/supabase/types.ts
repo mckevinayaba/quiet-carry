@@ -286,6 +286,7 @@ export type Database = {
           excerpt: string
           id: string
           letter: string
+          letter_date: string | null
           poster_id: string | null
           publication_date: string
           publish_at: string
@@ -316,6 +317,7 @@ export type Database = {
           excerpt?: string
           id?: string
           letter?: string
+          letter_date?: never
           poster_id?: string | null
           publication_date?: string
           publish_at?: string
@@ -345,6 +347,7 @@ export type Database = {
           excerpt?: string
           id?: string
           letter?: string
+          letter_date?: never
           poster_id?: string | null
           publication_date?: string
           publish_at?: string

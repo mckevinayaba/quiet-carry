@@ -426,6 +426,7 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
               updated_at: "",
               ...meta,
               downloads: [],
+              letter_date: form.written_on ?? form.publication_date,
               video_url: form.video_id ? localVideo || videoPreview.data || "" : "",
               poster_url: localPoster || posterPreview.data || "",
             }}

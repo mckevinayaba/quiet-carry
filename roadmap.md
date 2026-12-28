@@ -57,3 +57,9 @@
 - [x] Verify homepage, archive, letter pages, sharing, playback and real PDF, cover and film downloads at 1280, 738 and 390px.
 - [ ] Owner to upload the founder letter's vertical edition and six chapters under Manage Films; the edition upload form itself was not exercised in a browser.
 - [ ] Owner to confirm the original creation date of "Somewhere, This Christmas"; until then it shows "Published on 25 December 2026".
+
+# I Hope Someone Remembers
+
+- [x] Publish the original 89.5-second square film with its own title card as cover, the complete letter and receipt exactly as supplied, creation date 26 December 2026 and website publication date 28 December 2026.
+- [x] Order letters by their own date so the 28 December birthday letter stays the homepage feature and this letter appears under Previous Letters.
+- [x] Verify homepage, permanent page, playback, PDF and film downloads and sharing preview at 1280 and 390px.

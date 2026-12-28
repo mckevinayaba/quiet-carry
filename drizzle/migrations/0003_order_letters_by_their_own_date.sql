@@ -1,0 +1,2 @@
+ALTER TABLE public.films ADD COLUMN letter_date date GENERATED ALWAYS AS (COALESCE(written_on, publication_date)) STORED;
+CREATE INDEX films_letter_date_idx ON public.films (letter_date DESC, publish_at DESC, id);

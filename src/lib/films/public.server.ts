@@ -103,10 +103,11 @@ export async function decorateFilms(
   });
 }
 export async function publicFilms(theme?: string, offset = 0, limit = 24) {
-  // Newest publication first; RLS hides drafts and letters scheduled for later.
+  // Newest letter first, by its own date, so an older letter added later joins the previous ones; RLS hides drafts and letters scheduled for later.
   let q = publicClient()
     .from("films")
     .select("*")
+    .order("letter_date", { ascending: false })
     .order("publish_at", { ascending: false })
     .order("id")
     .range(offset, offset + limit - 1);

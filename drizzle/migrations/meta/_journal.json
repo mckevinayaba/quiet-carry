@@ -22,6 +22,13 @@
       "when": 1798444953004,
       "tag": "0002_daily_letters_and_keepsake_editions",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798446100482,
+      "tag": "0003_order_letters_by_their_own_date",
+      "breakpoints": true
     }
   ]
 }
