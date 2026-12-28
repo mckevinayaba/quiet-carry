@@ -11,9 +11,11 @@ export const getFilms = createServerFn({ method: "GET" })
 export const getFilm = createServerFn({ method: "GET" })
   .inputValidator(z.object({ slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/) }))
   .handler(async ({ data }) => (await import("./public.server")).publicFilm(data.slug));
-export const getFeaturedFilm = createServerFn({ method: "GET" }).handler(async () =>
-  (await import("./public.server")).publicFeature(),
-);
+/** The newest published letter leads the homepage; the rest follow as previous letters. */
+export const getLatestLetters = createServerFn({ method: "GET" }).handler(async () => {
+  const letters = await (await import("./public.server")).publicFilms(undefined, 0, 4);
+  return { letters, today: (await import("./types")).editorialToday() };
+});
 export const getSocialLinks = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await (await import("./public.server"))
     .publicClient()
@@ -29,5 +31,5 @@ export const filmsOptions = (theme?: string, offset = 0) =>
   });
 export const filmOptions = (slug: string) =>
   queryOptions({ queryKey: ["film", slug], queryFn: () => getFilm({ data: { slug } }) });
-export const featureOptions = () =>
-  queryOptions({ queryKey: ["film-feature"], queryFn: () => getFeaturedFilm() });
+export const latestLettersOptions = () =>
+  queryOptions({ queryKey: ["films", "latest"], queryFn: () => getLatestLetters() });

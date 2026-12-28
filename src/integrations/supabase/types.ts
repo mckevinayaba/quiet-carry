@@ -163,6 +163,52 @@ export type Database = {
         }
         Relationships: []
       }
+      film_editions: {
+        Row: {
+          created_at: string
+          film_id: string
+          id: string
+          kind: string
+          label: string
+          media_id: string
+          position: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          film_id: string
+          id?: string
+          kind: string
+          label?: string
+          media_id: string
+          position?: number
+        }
+        Update: {
+          created_at?: string
+          film_id?: string
+          id?: string
+          kind?: string
+          label?: string
+          media_id?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "film_editions_film_id_fkey"
+            columns: ["film_id"]
+            isOneToOne: false
+            referencedRelation: "films"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "film_editions_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "film_media"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       film_feature: {
         Row: {
           ends_at: string | null
@@ -232,9 +278,12 @@ export type Database = {
       }
       films: {
         Row: {
+          category: string
           created_at: string
           dedication: string
+          description: string
           downloads_enabled: boolean
+          excerpt: string
           id: string
           letter: string
           poster_id: string | null
@@ -255,12 +304,16 @@ export type Database = {
           title: string
           updated_at: string
           video_id: string | null
+          written_on: string | null
         }
         ComputedFields: never
         Insert: {
+          category?: string
           created_at?: string
           dedication?: string
+          description?: string
           downloads_enabled?: boolean
+          excerpt?: string
           id?: string
           letter?: string
           poster_id?: string | null
@@ -281,11 +334,15 @@ export type Database = {
           title: string
           updated_at?: string
           video_id?: string | null
+          written_on?: string | null
         }
         Update: {
+          category?: string
           created_at?: string
           dedication?: string
+          description?: string
           downloads_enabled?: boolean
+          excerpt?: string
           id?: string
           letter?: string
           poster_id?: string | null
@@ -306,6 +363,7 @@ export type Database = {
           title?: string
           updated_at?: string
           video_id?: string | null
+          written_on?: string | null
         }
         Relationships: [
           {

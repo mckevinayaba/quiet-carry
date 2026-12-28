@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { AppLayout } from "@/components/app-layout";
-import { FilmEditorial } from "@/components/films/film-feature";
+import { LetterCard } from "@/components/films/film-feature";
 import { filmsOptions } from "@/lib/films/public.functions";
-import { FILM_THEMES, FILM_ORIGIN } from "@/lib/films/types";
+import { FILM_THEMES, FILM_ORIGIN, letterDate, monthLabel, type Film } from "@/lib/films/types";
 import { RouteErrorBoundary, NoteNotFound } from "@/components/route-error";
 export const Route = createFileRoute("/films")({
   validateSearch: (s: Record<string, unknown>): { theme?: string; page?: number } => ({
@@ -38,6 +38,14 @@ export const Route = createFileRoute("/films")({
 function Films() {
   const search = Route.useSearch();
   const { data } = useSuspenseQuery(filmsOptions(search.theme, (search.page ?? 0) * 24));
+  // Newest first, gathered under the month each letter belongs to.
+  const months: [string, Film[]][] = [];
+  for (const film of data) {
+    const month = monthLabel(letterDate(film));
+    const group = months.find(([label]) => label === month);
+    if (group) group[1].push(film);
+    else months.push([month, [film]]);
+  }
   return (
     <AppLayout className="space-y-16 pb-12">
       <header className="mx-auto max-w-2xl space-y-6 py-8 text-center">
@@ -73,38 +81,26 @@ function Films() {
             </Link>
           ))}
         </div>
+        <p className="text-sm text-muted-foreground">
+          Looking by what you are carrying rather than by date?{" "}
+          <Link className="film-text-link" to="/feelings">
+            Find a note by feeling
+          </Link>
+        </p>
       </section>
       {data.length ? (
-        <>
-          <p className="eyebrow-copy">{search.theme ? search.theme : "Featured Film"}</p>
-          <FilmEditorial film={data[0]!} />
-          {data.length > 1 && (
-            <section className="space-y-8">
-              <h2 className="font-display text-3xl">Latest Letters</h2>
-              {data.slice(1).map((f) => (
-                <Link
-                  key={f.id}
-                  to="/films/$slug"
-                  params={{ slug: f.slug }}
-                  className="film-library-item"
-                >
-                  <img
-                    loading="lazy"
-                    width={f.width}
-                    height={f.height}
-                    src={f.poster_url}
-                    alt={f.title}
-                    className="w-40 object-contain"
-                  />
-                  <div>
-                    <h3 className="font-display text-2xl">{f.title}</h3>
-                    <p>{f.dedication}</p>
-                  </div>
-                </Link>
-              ))}
+        <div className="space-y-14">
+          {months.map(([month, films]) => (
+            <section key={month} className="space-y-6" aria-label={month}>
+              <h2 className="letter-month">{month}</h2>
+              <div className="letter-grid">
+                {films.map((f) => (
+                  <LetterCard key={f.id} film={f} />
+                ))}
+              </div>
             </section>
-          )}
-        </>
+          ))}
+        </div>
       ) : (
         <div className="py-12 text-center">
           <p>No published letters in this feeling yet.</p>

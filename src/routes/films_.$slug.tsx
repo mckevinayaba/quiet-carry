@@ -1,13 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AppLayout } from "@/components/app-layout";
 import { FilmPlayer } from "@/components/films/film-player";
-import { FilmShare } from "@/components/films/film-share";
-import { FilmSave } from "@/components/films/film-save";
+import { LetterActions } from "@/components/films/letter-actions";
 import { DailyLetterSignup } from "@/components/daily-letter-signup";
 import { filmOptions } from "@/lib/films/public.functions";
-import { filmUrl, FILM_ORIGIN, durationLabel } from "@/lib/films/types";
+import { filmUrl, FILM_ORIGIN, durationLabel, letterDate, longDate } from "@/lib/films/types";
 import { getNoteByCategorySlug } from "@/lib/note-data";
 import { RouteErrorBoundary, NoteNotFound } from "@/components/route-error";
 export const Route = createFileRoute("/films_/$slug")({
@@ -24,9 +23,12 @@ export const Route = createFileRoute("/films_/$slug")({
           links: [{ rel: "canonical", href: filmUrl(f.slug) }],
           meta: [
             { title: f.seo_title || `${f.title} | The Note You Needed Today` },
-            { name: "description", content: f.seo_description || f.dedication },
+            { name: "description", content: f.seo_description || f.description || f.dedication },
             { property: "og:title", content: f.title },
-            { property: "og:description", content: f.seo_description || f.dedication },
+            {
+              property: "og:description",
+              content: f.seo_description || f.description || f.dedication,
+            },
             { property: "og:type", content: "article" },
             { property: "og:url", content: filmUrl(f.slug) },
             { property: "og:image", content: `${FILM_ORIGIN}${f.poster_url}` },
@@ -38,15 +40,26 @@ export const Route = createFileRoute("/films_/$slug")({
               type: "application/ld+json",
               children: JSON.stringify({
                 "@context": "https://schema.org",
-                "@type": "VideoObject",
+                ...(f.video_url
+                  ? {
+                      "@type": "VideoObject",
+                      thumbnailUrl: [`${FILM_ORIGIN}${f.poster_url}`],
+                      uploadDate: `${f.publication_date}T00:00:00+02:00`,
+                      duration: `PT${f.duration}S`,
+                      contentUrl: `${FILM_ORIGIN}${f.video_url}`,
+                      transcript: f.letter,
+                    }
+                  : {
+                      "@type": "Article",
+                      headline: f.title,
+                      image: [`${FILM_ORIGIN}${f.poster_url}`],
+                      datePublished: `${f.publication_date}T00:00:00+02:00`,
+                      articleBody: f.letter,
+                    }),
                 name: f.title,
-                description: f.seo_description || f.dedication,
-                thumbnailUrl: [`${FILM_ORIGIN}${f.poster_url}`],
-                uploadDate: `${f.publication_date}T00:00:00+02:00`,
-                duration: `PT${f.duration}S`,
-                contentUrl: `${FILM_ORIGIN}${f.video_url}`,
+                description: f.seo_description || f.description || f.dedication,
+                ...(f.written_on ? { dateCreated: f.written_on } : {}),
                 url: filmUrl(f.slug),
-                transcript: f.letter,
               }).replace(/</g, "\\u003c"),
             },
           ],
@@ -58,6 +71,7 @@ function FilmPage() {
   const { slug } = Route.useParams();
   const { data: f } = useSuspenseQuery(filmOptions(slug));
   const [ended, setEnded] = useState(false);
+  const player = useRef<{ play: () => void } | null>(null);
   if (!f) return null;
   return (
     <AppLayout className="space-y-14 pb-12">
@@ -66,24 +80,18 @@ function FilmPage() {
           Letters in Motion
         </Link>
         <h1 className="font-display text-5xl leading-tight sm:text-6xl">{f.title}</h1>
-        {f.themes.includes("A Personal Letter from Our Founder") && (
-          <p className="eyebrow-copy">A Personal Letter from Our Founder</p>
+        {(f.category || f.themes.includes("A Personal Letter from Our Founder")) && (
+          <p className="eyebrow-copy">{f.category || "A Personal Letter from Our Founder"}</p>
         )}
         <p className="font-display text-2xl text-muted-foreground">{f.dedication}</p>
-        <p className="text-sm text-muted-foreground">
-          <time dateTime={f.publication_date}>
-            {new Date(`${f.publication_date}T12:00:00Z`).toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-              timeZone: "UTC",
-            })}
-          </time>{" "}
-          · {durationLabel(f.duration)}
+        <p className="letter-written-on">
+          {f.written_on ? "Originally written on " : "Published on "}
+          <time dateTime={letterDate(f)}>{longDate(letterDate(f))}</time>
+          {f.video_url && <> · {durationLabel(f.duration)}</>}
         </p>
       </header>
       <div className="mx-auto max-w-2xl">
-        <FilmPlayer film={f} onEnded={() => setEnded(true)} />
+        <FilmPlayer film={f} eager controlRef={player} onEnded={() => setEnded(true)} />
       </div>
       <section className="mx-auto max-w-2xl space-y-5 text-center">
         {ended && (
@@ -91,19 +99,13 @@ function FilmPage() {
             <h2 className="font-display text-3xl">
               Did someone cross your mind while reading this?
             </h2>
-            <p>Perhaps this letter belongs to them too.</p>
+            <p>If this note is not yours, perhaps it belongs to someone you know.</p>
           </div>
         )}
-        <div className="flex flex-wrap justify-center gap-3">
-          <FilmShare film={f} />
-          <a className="film-text-link" href="#written-letter">
-            Read the Letter
-          </a>
-          <FilmSave id={f.id} />
-          <Link className="film-text-link" to="/feelings">
-            Find Another Note
-          </Link>
-        </div>
+        <LetterActions film={f} />
+        <Link className="film-text-link" to="/feelings">
+          Find Another Note
+        </Link>
       </section>
       <article id="written-letter" className="film-letter mx-auto max-w-3xl">
         <p className="eyebrow-copy mb-8">The written letter</p>
@@ -165,7 +167,7 @@ function FilmPage() {
         </section>
       )}
       <p className="mx-auto max-w-2xl text-center font-display text-2xl">
-        If this letter found you at the right time, perhaps someone you know needs it too.
+        If this note is not yours, perhaps it belongs to someone you know.
       </p>
       <DailyLetterSignup filmInvitation />
       <p className="text-center text-sm text-muted-foreground">

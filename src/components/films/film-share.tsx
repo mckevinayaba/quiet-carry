@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactElement } from "react";
 import { filmUrl, mediaUrl, type Film } from "@/lib/films/types";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,7 +9,16 @@ import {
   DialogDescription,
   DialogTrigger,
 } from "@/components/ui/dialog";
-export function FilmShare({ film, label = "Send This Letter" }: { film: Film; label?: string }) {
+export function FilmShare({
+  film,
+  label = "Send Quietly",
+  trigger,
+}: {
+  film: Film;
+  label?: string;
+  /** A custom control that opens the same sharing panel. */
+  trigger?: ReactElement;
+}) {
   const [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false);
   const url = filmUrl(film.slug),
@@ -32,7 +41,7 @@ export function FilmShare({ film, label = "Send This Letter" }: { film: Film; la
         await copy(url, "Link copied. You can send it privately.");
         return;
       }
-      if (file && film.downloads_enabled) {
+      if (file && film.downloads_enabled && film.video_url) {
         const r = await fetch(mediaUrl(film.slug, "download"));
         if (!r.ok) throw new Error("Download unavailable");
         const f = new File([await r.blob()], `${film.slug}.mp4`, { type: "video/mp4" });
@@ -53,16 +62,16 @@ export function FilmShare({ film, label = "Send This Letter" }: { film: Film; la
   }
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="paper">{label}</Button>
-      </DialogTrigger>
+      <DialogTrigger asChild>{trigger ?? <Button variant="paper">{label}</Button>}</DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Perhaps this letter belongs to them too.</DialogTitle>
-          <DialogDescription>Send it quietly, in the way that feels right.</DialogDescription>
+          <DialogTitle>Send this quietly</DialogTitle>
+          <DialogDescription>
+            Sharing is private and optional. Send it in the way that feels right.
+          </DialogDescription>
         </DialogHeader>
         <p className="font-display text-xl">
-          If this letter found you at the right time, perhaps someone you know needs it too.
+          If this note is not yours, perhaps it belongs to someone you know.
         </p>
         <div className="flex flex-wrap gap-3">
           <a
@@ -114,14 +123,11 @@ export function FilmShare({ film, label = "Send This Letter" }: { film: Film; la
           <Button variant="paper" onClick={() => copy(caption, "Caption copied.")}>
             Copy caption
           </Button>
-          {film.downloads_enabled && (
+          {film.downloads_enabled && film.video_url && (
             <>
               <Button variant="paper" disabled={busy} onClick={() => share(true)}>
                 {busy ? "Preparing…" : "Share video file"}
               </Button>
-              <a className="film-text-link" href={mediaUrl(film.slug, "download")} download>
-                Download film
-              </a>
             </>
           )}
         </div>

@@ -13,7 +13,7 @@ test("disabled or unpublished downloads are not exposed", async () => {
   const r = await fetch(`${origin}/api/films/qa-temporary-film/download`);
   assert.equal(r.status, 404);
 });
-test("the published founder letter is public while its download stays closed", async () => {
+test("the published founder letter is public and its keepsakes download as real files", async () => {
   const slug = "when-the-one-who-always-has-words-has-none";
   const video = await fetch(`${origin}/api/films/${slug}/video`, {
     headers: { Range: "bytes=0-31" },
@@ -22,11 +22,36 @@ test("the published founder letter is public while its download stays closed", a
   assert.equal((await video.arrayBuffer()).byteLength, 32);
   const poster = await fetch(`${origin}/api/films/${slug}/poster`);
   assert.equal(poster.status, 200);
-  const download = await fetch(`${origin}/api/films/${slug}/download`);
-  assert.equal(download.status, 404);
+  const download = await fetch(`${origin}/api/films/${slug}/download`, {
+    headers: { Range: "bytes=0-31" },
+  });
+  assert.equal(download.status, 206);
+  assert.match(
+    download.headers.get("content-disposition") ?? "",
+    /^attachment; filename=".+\.mp4"$/,
+  );
+  await download.arrayBuffer();
+  const cover = await fetch(`${origin}/api/films/${slug}/cover`, { method: "HEAD" });
+  assert.equal(cover.status, 200);
+  assert.match(cover.headers.get("content-disposition") ?? "", /-cover\.jpg"$/);
   const page = await fetch(`${origin}/films/${slug}`);
   assert.equal(page.status, 200);
   assert.match(await page.text(), /When the One Who Always Has Words Has None/);
+});
+test("download editions that do not exist are never offered", async () => {
+  const r = await fetch(
+    `${origin}/api/films/somewhere-this-christmas/edition-00000000-0000-4000-8000-000000000000`,
+  );
+  assert.equal(r.status, 404);
+});
+test("the newest published letter leads the homepage with its date and opening words", async () => {
+  const html = await (await fetch(`${origin}/`)).text();
+  const title = html.indexOf("When the One Who Always Has Words Has None</h1>");
+  assert.ok(title > 0);
+  assert.match(html, /MONDAY · 28 DECEMBER 2026/);
+  assert.match(html, /For once, I do not know what to say\./);
+  assert.ok(html.indexOf("Previous Letters") > title);
+  assert.match(html, /Somewhere, This Christmas/);
 });
 test("unknown media paths never expose files", async () => {
   const r = await fetch(`${origin}/api/films/somewhere-this-christmas/secret`);

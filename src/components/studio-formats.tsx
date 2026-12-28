@@ -27,6 +27,7 @@ export function StudioFormats({
       ) : (
         <div className="section-heading">
           <div>
+            <p className="editorial-eyebrow">A note made for someone</p>
             <h2 id="studio-formats-heading">
               Made for one person. <br />
               Not everyone.

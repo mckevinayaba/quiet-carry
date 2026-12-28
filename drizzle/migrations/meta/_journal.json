@@ -15,6 +15,13 @@
       "when": 1798442678891,
       "tag": "0001_allow_approved_founder_letter_duration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798444953004,
+      "tag": "0002_daily_letters_and_keepsake_editions",
+      "breakpoints": true
     }
   ]
 }

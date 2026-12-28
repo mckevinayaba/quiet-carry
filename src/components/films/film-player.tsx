@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useImperativeHandle, useRef, useState, type RefObject } from "react";
 import { Play } from "lucide-react";
 import { useHydrated } from "@tanstack/react-router";
 import type { Film } from "@/lib/films/types";
@@ -8,11 +8,17 @@ export function FilmPlayer({
   film,
   onEnded,
   overlay = false,
+  controlRef,
+  eager = false,
 }: {
   film: Film;
   onEnded?: () => void;
   /** Shows one round play button over the cover instead of the row of controls. */
   overlay?: boolean;
+  /** Lets a button elsewhere on the page start this letter. */
+  controlRef?: RefObject<{ play: () => void } | null>;
+  /** The first thing a visitor sees: load the cover at high priority. */
+  eager?: boolean;
 }) {
   const hydrated = useHydrated();
   const video = useRef<HTMLVideoElement>(null);
@@ -33,6 +39,17 @@ export function FilmPlayer({
       setLoading(false);
     }
   }
+  useImperativeHandle(controlRef, () => ({ play: () => void play() }));
+  // A written letter without a film shows its complete cover instead of a player.
+  if (!film.video_url)
+    return (
+      <ArtworkPreview
+        eager={eager}
+        src={film.poster_url}
+        alt={`${film.title} complete original cover`}
+        title={`${film.title} cover`}
+      />
+    );
   return (
     <div className={immersive ? "film-immersive" : "space-y-3"}>
       {immersive && (
@@ -41,6 +58,17 @@ export function FilmPlayer({
         </Button>
       )}
       <div className="film-player" style={{ aspectRatio: `${film.width}/${film.height}` }}>
+        {!started && (
+          <img
+            className="film-cover"
+            src={film.poster_url}
+            alt=""
+            width={film.width}
+            height={film.height}
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : "auto"}
+          />
+        )}
         <video
           ref={video}
           aria-label={`${film.title} film`}
@@ -78,7 +106,7 @@ export function FilmPlayer({
       <div className={overlay ? "hidden" : "flex flex-wrap items-center gap-3"}>
         {!started && (
           <Button variant="note" disabled={!hydrated || !film.video_url} onClick={play}>
-            Play this letter
+            Watch the Letter
           </Button>
         )}
         <Button

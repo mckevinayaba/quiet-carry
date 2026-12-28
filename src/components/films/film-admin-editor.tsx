@@ -6,10 +6,12 @@ import {
   saveFilm,
   startFilmUpload,
   finishFilmUpload,
-  setFilmFeature,
   previewMedia,
+  listEditions,
+  addEdition,
+  removeEdition,
 } from "@/lib/films/admin.functions";
-import { FILM_THEMES, type Film } from "@/lib/films/types";
+import { FILM_THEMES, bytesLabel, durationLabel, type Film } from "@/lib/films/types";
 import { categories } from "@/lib/note-data";
 import { FilmPlayer } from "./film-player";
 import { Button } from "@/components/ui/button";
@@ -33,7 +35,11 @@ const initial = {
   seo_title: "",
   seo_description: "",
   share_caption: "",
-  downloads_enabled: false,
+  downloads_enabled: true,
+  excerpt: "",
+  description: "",
+  category: "",
+  written_on: null as string | null,
 };
 export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () => void }) {
   const [form, setForm] = useState(() =>
@@ -53,15 +59,12 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
       width: film?.width ?? 1080,
       height: film?.height ?? 1080,
     }),
-    [frame, setFrame] = useState(6.5),
-    [featureStart, setFeatureStart] = useState(""),
-    [featureEnd, setFeatureEnd] = useState("");
+    [frame, setFrame] = useState(6.5);
   const fileVideo = useRef<HTMLVideoElement>(null),
     client = useQueryClient();
   const save = useServerFn(saveFilm),
     start = useServerFn(startFilmUpload),
     finish = useServerFn(finishFilmUpload),
-    feature = useServerFn(setFilmFeature),
     preview = useServerFn(previewMedia);
   const videoPreview = useQuery({
     queryKey: ["admin-media", form.video_id],
@@ -125,14 +128,6 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
     },
     onError: (e) => setMessage(e.message),
   });
-  const featureMutation = useMutation({
-    mutationFn: feature,
-    onSuccess: () => {
-      setMessage("Homepage feature updated.");
-      void client.invalidateQueries({ queryKey: ["film-feature"] });
-    },
-    onError: (e) => setMessage(e.message),
-  });
   async function poster() {
     const v = fileVideo.current;
     if (!v) {
@@ -173,8 +168,9 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
         </Button>
       </div>
       <p>
-        MP4 / H.264 · maximum 150 MB. The usual publication limit is 90 seconds; the approved
-        founder letter may be up to 7:12. Drafts remain private.
+        A film is optional: a letter can be published with its cover alone. MP4 / H.264 · maximum
+        150 MB. The usual publication limit is 90 seconds; the approved founder letter may be up to
+        7:12. Drafts remain private. The newest published letter leads the homepage automatically.
       </p>
       <div className="grid gap-6 md:grid-cols-2">
         <label>
@@ -253,7 +249,9 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
           [
             "title",
             "slug",
+            "category",
             "dedication",
+            "excerpt",
             "publication_date",
             "receipt_from",
             "receipt_to",
@@ -269,7 +267,9 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
               {(
                 {
                   slug: "Permanent URL slug",
-                  publication_date: "Original publication date",
+                  publication_date: "Publication date",
+                  category: "Emotional category",
+                  excerpt: "Opening excerpt (taken from the letter)",
                   seo_title: "SEO title",
                   seo_description: "SEO description",
                   receipt_from: "Receipt FROM",
@@ -289,6 +289,27 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
           </label>
         ))}
       </div>
+      <label className="block max-w-sm">
+        Original creation date
+        <input
+          className="film-input"
+          type="date"
+          value={form.written_on ?? ""}
+          onChange={(e) => field("written_on", e.target.value || null)}
+        />
+        <span className="text-xs text-muted-foreground">
+          Shown as “Originally written on…”. Leave empty until you can confirm it; the publication
+          date is shown instead and never presented as the writing date.
+        </span>
+      </label>
+      <label className="block">
+        Short description
+        <textarea
+          className="film-input min-h-24"
+          value={form.description}
+          onChange={(e) => field("description", e.target.value)}
+        />
+      </label>
       <label className="block">
         Complete written letter
         <textarea
@@ -365,7 +386,7 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
           checked={form.downloads_enabled}
           onChange={(e) => field("downloads_enabled", e.target.checked)}
         />
-        Allow video downloads and file sharing
+        Allow public downloads (letter PDF, film, cover and extra editions)
       </label>
       <p className="text-xs text-muted-foreground">
         Disabling downloads cannot prevent recording playback or keeping an already-downloaded copy.
@@ -392,59 +413,8 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
           </Button>
         )}
       </div>
-      {film && (
-        <section className="space-y-4 border-t border-border pt-6">
-          <h3 className="font-display text-2xl">Homepage featured period</h3>
-          <p>
-            Exactly one film is featured. This replaces the previous selection without removing it
-            from the library.
-          </p>
-          <label className="block">
-            Feature start (Africa/Johannesburg)
-            <input
-              type="datetime-local"
-              className="film-input"
-              value={featureStart}
-              onChange={(e) => setFeatureStart(e.target.value)}
-            />
-          </label>
-          <label className="block">
-            Feature end (Africa/Johannesburg)
-            <input
-              type="datetime-local"
-              className="film-input"
-              value={featureEnd}
-              onChange={(e) => setFeatureEnd(e.target.value)}
-            />
-          </label>
-          <Button
-            variant="paper"
-            disabled={featureMutation.isPending}
-            onClick={() =>
-              featureMutation.mutate({
-                data: {
-                  film_id: film.id,
-                  starts_at: featureStart
-                    ? new Date(`${featureStart}:00+02:00`).toISOString()
-                    : null,
-                  ends_at: featureEnd ? new Date(`${featureEnd}:00+02:00`).toISOString() : null,
-                },
-              })
-            }
-          >
-            Feature this film
-          </Button>
-          <Button
-            variant="paper"
-            onClick={() =>
-              featureMutation.mutate({ data: { film_id: null, starts_at: null, ends_at: null } })
-            }
-          >
-            Clear homepage feature
-          </Button>
-        </section>
-      )}
-      {form.video_id && form.poster_id && (
+      {film && <EditionManager filmId={film.id} />}
+      {form.poster_id && (
         <section className="space-y-4 border-t border-border pt-6">
           <h3 className="font-display text-3xl">Private preview</h3>
           <FilmPlayer
@@ -455,17 +425,160 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
               created_at: "",
               updated_at: "",
               ...meta,
-              video_url: localVideo || videoPreview.data || "",
+              downloads: [],
+              video_url: form.video_id ? localVideo || videoPreview.data || "" : "",
               poster_url: localPoster || posterPreview.data || "",
             }}
           />
           <div className="film-letter whitespace-pre-wrap leading-8">
+            {form.excerpt && `${form.excerpt}\n\n`}
             {form.dedication}
             {"\n\n"}
             {form.letter}
           </div>
         </section>
       )}
+      <p role="status">{message}</p>
+    </section>
+  );
+}
+
+const EDITION_KINDS = [
+  ["vertical", "Vertical Edition (MP4)"],
+  ["chapter", "Short Chapter (MP4)"],
+  ["image", "Image Keepsake (JPG / PNG)"],
+] as const;
+/** Extra files visitors may download: only verified uploads are ever offered. */
+function EditionManager({ filmId }: { filmId: string }) {
+  const client = useQueryClient();
+  const list = useServerFn(listEditions),
+    add = useServerFn(addEdition),
+    remove = useServerFn(removeEdition),
+    start = useServerFn(startFilmUpload),
+    finish = useServerFn(finishFilmUpload);
+  const [kind, setKind] = useState<(typeof EDITION_KINDS)[number][0]>("vertical"),
+    [label, setLabel] = useState(""),
+    [position, setPosition] = useState(1),
+    [message, setMessage] = useState("");
+  const editions = useQuery({
+    queryKey: ["admin-editions", filmId],
+    queryFn: () => list({ data: { film_id: filmId } }),
+    retry: false,
+  });
+  const done = async () => {
+    await client.invalidateQueries({ queryKey: ["admin-editions", filmId] });
+    await client.invalidateQueries({ queryKey: ["films"] });
+    await client.invalidateQueries({ queryKey: ["film"] });
+  };
+  const upload = useMutation({
+    mutationFn: async (file: File) => {
+      setMessage("");
+      const prep = await start({
+        data: {
+          kind: kind === "image" ? "poster" : "video",
+          mime: file.type as "video/mp4" | "image/jpeg" | "image/png" | "image/webp",
+          size: file.size,
+        },
+      });
+      const { error } = await supabase.storage
+        .from("film-media")
+        .uploadToSignedUrl(prep.path, prep.token, file, { contentType: file.type });
+      if (error) throw error;
+      await finish({ data: { id: prep.id } });
+      await add({ data: { film_id: filmId, media_id: prep.id, kind, label, position } });
+    },
+    onSuccess: async () => {
+      setMessage("Edition added. It now appears in the download panel.");
+      setLabel("");
+      await done();
+    },
+    onError: (e) => setMessage(e.message),
+  });
+  const removal = useMutation({
+    mutationFn: remove,
+    onSuccess: done,
+    onError: (e) => setMessage(e.message),
+  });
+  return (
+    <section className="space-y-4 border-t border-border pt-6">
+      <h3 className="font-display text-2xl">Download editions</h3>
+      <p>
+        The letter PDF, the original film and the cover are offered automatically. Add a vertical
+        edition, short chapters or an image keepsake here; each appears only once its upload is
+        verified.
+      </p>
+      {editions.data?.length ? (
+        <ul className="space-y-2">
+          {editions.data.map((e) => (
+            <li key={e.id} className="film-library-item">
+              <span>
+                {EDITION_KINDS.find(([k]) => k === e.kind)?.[1] ?? e.kind}
+                {e.label && ` · ${e.label}`} · position {e.position}
+                {e.duration > 0 && ` · ${durationLabel(e.duration)}`}
+                {e.width > 0 && ` · ${e.width} × ${e.height}`}
+                {e.bytes > 0 && ` · ${bytesLabel(e.bytes)}`}
+              </span>
+              <Button
+                variant="paper"
+                disabled={removal.isPending}
+                onClick={() => removal.mutate({ data: { id: e.id } })}
+              >
+                Remove edition
+              </Button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted-foreground">No extra editions uploaded yet.</p>
+      )}
+      <div className="grid gap-4 md:grid-cols-3">
+        <fieldset className="space-y-2">
+          <legend>Edition type</legend>
+          {EDITION_KINDS.map(([value, name]) => (
+            <label key={value} className="flex gap-2">
+              <input
+                type="radio"
+                name="edition-kind"
+                checked={kind === value}
+                onChange={() => setKind(value)}
+              />
+              {name}
+            </label>
+          ))}
+        </fieldset>
+        <label>
+          {kind === "image"
+            ? "What it shows (e.g. An excerpt)"
+            : "Name (e.g. Chapter 1 · The Giver)"}
+          <input className="film-input" value={label} onChange={(e) => setLabel(e.target.value)} />
+        </label>
+        <label>
+          Order
+          <input
+            className="film-input"
+            type="number"
+            min={0}
+            max={99}
+            value={position}
+            onChange={(e) => setPosition(Number(e.target.value))}
+          />
+        </label>
+      </div>
+      <label className="block">
+        Upload edition file
+        <input
+          className="film-input"
+          type="file"
+          accept={kind === "image" ? "image/jpeg,image/png,image/webp" : "video/mp4"}
+          disabled={upload.isPending}
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) upload.mutate(f);
+            e.target.value = "";
+          }}
+        />
+      </label>
+      {upload.isPending && <p role="status">Uploading and verifying the edition…</p>}
       <p role="status">{message}</p>
     </section>
   );

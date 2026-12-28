@@ -1,15 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight, Smartphone } from "lucide-react";
 import { AppLayout } from "@/components/app-layout";
 import { useAppModals } from "@/components/app-modals";
 import { QuietLetterForm } from "@/components/daily-letter-signup";
-import { HomepageFilm } from "@/components/films/film-feature";
+import { DailyFeature, PreviousLetters } from "@/components/films/film-feature";
 import { NoteNotFound, RouteErrorBoundary } from "@/components/route-error";
 import { StudioFormats } from "@/components/studio-formats";
 import { ShareNote } from "@/components/share-note";
 import { Button } from "@/components/ui/button";
-import { featureOptions } from "@/lib/films/public.functions";
+import { latestLettersOptions } from "@/lib/films/public.functions";
+import { FILM_ORIGIN, openingExcerpt } from "@/lib/films/types";
 import { categories, featuredNote, volumeOneSelarUrl } from "@/lib/note-data";
 import { VOLUME1_CONTENTS } from "@/data/volume1";
 import {
@@ -23,77 +25,63 @@ import { isStandalone } from "@/lib/pwa-install";
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(featureOptions()),
+  loader: ({ context }) => context.queryClient.ensureQueryData(latestLettersOptions()),
   notFoundComponent: NoteNotFound,
   errorComponent: RouteErrorBoundary,
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://thenoteyouneeded.today/" }],
-    meta: [
-      { title: "The Note You Needed Today — Some feelings deserve more than a message" },
-      {
-        name: "description",
-        content:
-          "Find words for what you carry quietly. Discover private notes, letters in motion and a personal writing studio.",
-      },
-      { property: "og:title", content: "The Note You Needed Today" },
-      {
-        property: "og:description",
-        content:
-          "Some feelings deserve more than a message. Find a note for yourself, or discover words for someone who matters.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://thenoteyouneeded.today/" },
-      { property: "og:image", content: studioShareImage },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: studioShareImage },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const latest = loaderData?.letters[0];
+    const description = latest
+      ? `${latest.title}. ${openingExcerpt(latest)}`
+      : "Find words for what you carry quietly. Discover private notes, letters in motion and a personal writing studio.";
+    const image = latest ? `${FILM_ORIGIN}${latest.poster_url}` : studioShareImage;
+    return {
+      links: [
+        { rel: "canonical", href: "https://thenoteyouneeded.today/" },
+        ...(latest
+          ? [
+              {
+                rel: "preload",
+                as: "image",
+                href: latest.poster_url,
+                fetchPriority: "high" as const,
+              },
+            ]
+          : []),
+      ],
+      meta: [
+        { title: "The Note You Needed Today — Today’s letter, and words for what you carry" },
+        { name: "description", content: description },
+        { property: "og:title", content: "The Note You Needed Today" },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: "https://thenoteyouneeded.today/" },
+        { property: "og:image", content: image },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: image },
+      ],
+    };
+  },
   component: HomePage,
 });
 function HomePage() {
   const sampleFilm = studioPublicSample;
-  const [letterOpen, setLetterOpen] = useState(false);
+  const { data } = useSuspenseQuery(latestLettersOptions());
+  const latest = data.letters[0];
   return (
     <AppLayout className="premium-page premium-home">
-      <section>
-        <div className="pm-hero on-dark">
-          <div className="pm-hero-content">
-            <h1>
-              Some feelings deserve <em>more than a message.</em>
-            </h1>
-            <p>
-              Find words for what you carry quietly. Or give someone you love a note, a deeply
-              personal letter or a cinematic film they can keep.
-            </p>
-            <div className="pm-buttons">
-              <Link className="pm-btn pm-btn-light" to="/feelings">
-                Find the note you need <ArrowRight aria-hidden />
-              </Link>
-              <Link className="pm-btn pm-btn-outline" to="/create">
-                Create a personal note <ArrowUpRight aria-hidden />
-              </Link>
-            </div>
-          </div>
-          <div className="pm-hero-image">
-            <img
-              src={studioArtwork.envelope}
-              alt="A handmade parchment envelope sealed with burgundy MAD wax, resting on stitched midnight navy fabric"
-              width={768}
-              height={960}
-              fetchPriority="high"
-            />
-          </div>
-        </div>
-        <ul className="pm-trust">
-          <li>Private by design</li>
-          <li>Your words, your approval</li>
-          <li>Made to be kept</li>
-        </ul>
-      </section>
+      {latest ? (
+        <DailyFeature film={latest} today={data.today} />
+      ) : (
+        <section className="daily-empty">
+          <h1>The Note You Needed Today</h1>
+          <p>Words for what you carry quietly.</p>
+          <Link className="pm-btn pm-btn-primary" to="/feelings">
+            Find the note you need <ArrowRight aria-hidden />
+          </Link>
+        </section>
+      )}
 
-      <StudioFormats sampleFilm={sampleFilm} />
-
-      <HomepageFilm />
+      <PreviousLetters films={data.letters.slice(1)} />
 
       <section className="pm-section">
         <div className="section-heading">
@@ -123,6 +111,31 @@ function HomePage() {
           Reading is free. No account needed. Keep a note, send it quietly, or write from it
           privately.
         </p>
+      </section>
+
+      <StudioFormats sampleFilm={sampleFilm} />
+
+      <section className="pm-section pm-quiet-split">
+        <article className="pm-quiet-card">
+          <h3>A quiet note each morning.</h3>
+          <p>
+            Not a feed. Not a notification asking for your attention. Just a quiet letter to meet
+            you where you are.
+          </p>
+          <div className="pm-quiet-form">
+            <QuietLetterForm />
+          </div>
+        </article>
+        <article className="pm-quiet-card on-dark">
+          <h3>When words matter at work.</h3>
+          <p>
+            Recognition films and personal letters for people whose contributions deserve to be
+            remembered.
+          </p>
+          <Link className="pm-btn pm-btn-light" to="/organisations">
+            For organisations <ArrowRight aria-hidden />
+          </Link>
+        </article>
       </section>
 
       <section className="pm-band">
@@ -171,55 +184,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="pm-section pm-quiet-split">
-        <article className="pm-quiet-card">
-          <h3>A note each morning.</h3>
-          <p>
-            Not a feed. Not a notification asking for your attention. Just a quiet letter to meet
-            you where you are.
-          </p>
-          {letterOpen ? (
-            <div className="pm-quiet-form">
-              <QuietLetterForm />
-            </div>
-          ) : (
-            <button
-              type="button"
-              className="pm-btn pm-btn-outline"
-              onClick={() => setLetterOpen(true)}
-            >
-              Receive the quiet letter <ArrowRight aria-hidden />
-            </button>
-          )}
-        </article>
-        <article className="pm-quiet-card on-dark">
-          <h3>When words matter at work.</h3>
-          <p>
-            Recognition films and personal letters for people whose contributions deserve to be
-            remembered.
-          </p>
-          <Link className="pm-btn pm-btn-light" to="/organisations">
-            For organisations <ArrowRight aria-hidden />
-          </Link>
-        </article>
-      </section>
-
-      <section className="pm-final">
-        <div>
-          <h3>Imagine receiving a letter like this.</h3>
-          <p>See the private envelope experience before creating your own.</p>
-        </div>
-        <Link
-          className="pm-btn pm-btn-primary"
-          to="/films/$slug"
-          params={{ slug: sampleLetterSlug }}
-        >
-          Open a sample letter <ArrowUpRight aria-hidden />
-        </Link>
-      </section>
-
-      <section className="pm-more">
-        <TodayPreview />
+      <section className="pm-section pm-giving">
         <div className="giving-section">
           <div>
             <p className="editorial-eyebrow">From you, to someone</p>
@@ -249,6 +214,60 @@ function HomePage() {
             context="homepage"
           />
         </div>
+      </section>
+
+      <section>
+        <div className="pm-hero on-dark">
+          <div className="pm-hero-content">
+            <h2>
+              Some feelings deserve <em>more than a message.</em>
+            </h2>
+            <p>
+              Find words for what you carry quietly. Or give someone you love a note, a deeply
+              personal letter or a cinematic film they can keep.
+            </p>
+            <div className="pm-buttons">
+              <Link className="pm-btn pm-btn-light" to="/feelings">
+                Find the note you need <ArrowRight aria-hidden />
+              </Link>
+              <Link className="pm-btn pm-btn-outline" to="/create">
+                Create a personal note <ArrowUpRight aria-hidden />
+              </Link>
+            </div>
+          </div>
+          <div className="pm-hero-image">
+            <img
+              src={studioArtwork.envelope}
+              alt="A handmade parchment envelope sealed with burgundy MAD wax, resting on stitched midnight navy fabric"
+              width={768}
+              height={960}
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <ul className="pm-trust">
+          <li>Private by design</li>
+          <li>Your words, your approval</li>
+          <li>Made to be kept</li>
+        </ul>
+      </section>
+
+      <section className="pm-final">
+        <div>
+          <h3>Imagine receiving a letter like this.</h3>
+          <p>See the private envelope experience before creating your own.</p>
+        </div>
+        <Link
+          className="pm-btn pm-btn-primary"
+          to="/films/$slug"
+          params={{ slug: sampleLetterSlug }}
+        >
+          Open a sample letter <ArrowUpRight aria-hidden />
+        </Link>
+      </section>
+
+      <section className="pm-more">
+        <TodayPreview />
         <div className="studio-enquiry">
           <p className="editorial-eyebrow">A quiet conversation</p>
           <h2>Something thoughtful in mind?</h2>

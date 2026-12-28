@@ -26,6 +26,13 @@ const filmInput = z.object({
   seo_description: z.string().max(1000),
   share_caption: z.string().max(4000),
   downloads_enabled: z.boolean(),
+  excerpt: z.string().max(1000),
+  description: z.string().max(2000),
+  category: z.string().max(200),
+  written_on: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .nullable(),
 });
 export const adminStatus = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -64,7 +71,7 @@ export const saveFilm = createServerFn({ method: "POST" })
       throw new Error(
         error.message.includes("Permanent")
           ? "A published URL cannot be changed."
-          : "Unable to save. Publishing requires the complete letter, verified media and a poster. The usual limit is 90 seconds; the approved founder release may be up to 7:12.",
+          : "Unable to save. Publishing requires the complete letter and a verified cover. An attached film must be verified; the usual limit is 90 seconds and the approved founder release may be up to 7:12.",
       );
     return row;
   });
@@ -133,22 +140,64 @@ export const previewMedia = createServerFn({ method: "GET" })
     if (e) throw new Error("Preview unavailable");
     return url.signedUrl;
   });
-export const setFilmFeature = createServerFn({ method: "POST" })
+export const listEditions = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ film_id: z.string().uuid() }))
+  .handler(async ({ context, data }) => {
+    await (await import("./access.server")).assertAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: rows, error } = await supabaseAdmin
+      .from("film_editions")
+      .select("id,kind,label,position,film_media(duration,width,height,bytes)")
+      .eq("film_id", data.film_id)
+      .order("position")
+      .order("created_at");
+    if (error) throw new Error("Unable to load download editions");
+    return (rows ?? []).map((r) => ({
+      id: r.id,
+      kind: r.kind,
+      label: r.label,
+      position: r.position,
+      duration: Number(r.film_media?.duration ?? 0),
+      width: r.film_media?.width ?? 0,
+      height: r.film_media?.height ?? 0,
+      bytes: Number(r.film_media?.bytes ?? 0),
+    }));
+  });
+export const addEdition = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(
     z.object({
-      film_id: z.string().uuid().nullable(),
-      starts_at: z.string().datetime({ offset: true }).nullable(),
-      ends_at: z.string().datetime({ offset: true }).nullable(),
+      film_id: z.string().uuid(),
+      media_id: z.string().uuid(),
+      kind: z.enum(["vertical", "chapter", "image"]),
+      label: z.string().trim().max(120),
+      position: z.number().int().min(0).max(99),
     }),
   )
   .handler(async ({ context, data }) => {
     await (await import("./access.server")).assertAdmin(context.supabase, context.userId);
-    if (data.starts_at && data.ends_at && Date.parse(data.ends_at) <= Date.parse(data.starts_at))
-      throw new Error("Feature end must follow its start");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("film_feature").update(data).eq("id", 1);
-    if (error) throw new Error("Unable to change featured letter");
+    const { data: media, error: mediaError } = await supabaseAdmin
+      .from("film_media")
+      .select("kind,verified")
+      .eq("id", data.media_id)
+      .maybeSingle();
+    // An edition must be a file that was uploaded and verified, of the matching type.
+    if (mediaError || !media?.verified || (media.kind === "poster") !== (data.kind === "image"))
+      throw new Error("Upload and verify the file before adding it");
+    const { error } = await supabaseAdmin.from("film_editions").insert(data);
+    if (error) throw new Error("Unable to add this download edition");
+    return { ok: true };
+  });
+export const removeEdition = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ context, data }) => {
+    await (await import("./access.server")).assertAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("film_editions").delete().eq("id", data.id);
+    if (error) throw new Error("Unable to remove this download edition");
     return { ok: true };
   });
 export const saveSocialLinks = createServerFn({ method: "POST" })

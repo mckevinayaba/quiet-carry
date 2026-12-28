@@ -365,7 +365,19 @@
   overflow: hidden;
   box-shadow: var(--shadow-note);
 }
+.film-player {
+  position: relative;
+}
+/* A real image under the player, so the cover shows before any video data. */
+.film-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .film-player video {
+  position: relative;
   width: 100%;
   height: 100%;
   display: block;
@@ -755,14 +767,14 @@ button:focus-visible {
   align-items: flex-start;
   justify-content: center;
 }
-.pm-hero h1 {
+.pm-hero :is(h1, h2) {
   max-width: 750px;
   font-size: clamp(3.2rem, 4.55vw, 5.2rem);
   font-weight: 400;
   line-height: 0.96;
   letter-spacing: -0.035em;
 }
-.pm-hero h1 em {
+.pm-hero :is(h1, h2) em {
   font-style: normal;
   color: var(--studio-gold-light);
 }
@@ -1524,7 +1536,7 @@ button:focus-visible {
   .pm-hero-content {
     padding: 30px;
   }
-  .pm-hero h1 {
+  .pm-hero :is(h1, h2) {
     font-size: 3.4rem;
   }
   .pm-hero-content > p {
@@ -1623,7 +1635,7 @@ button:focus-visible {
   .pm-hero-content {
     padding: 32px 24px 26px;
   }
-  .pm-hero h1 {
+  .pm-hero :is(h1, h2) {
     font-size: clamp(2.7rem, 13vw, 3.55rem);
     line-height: 0.98;
   }
@@ -1785,5 +1797,388 @@ button:focus-visible {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* The daily letter — the newest publication, waiting at the top of the homepage. */
+@keyframes letter-unfold {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(-14deg) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes letter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.daily-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "head art"
+    "body art";
+  column-gap: clamp(32px, 5vw, 76px);
+  padding: clamp(30px, 4.5vw, 62px) 0 clamp(40px, 5vw, 66px);
+  border-bottom: 1px solid var(--border);
+}
+.daily-head {
+  grid-area: head;
+  align-self: end;
+  animation: letter-rise 0.7s ease both;
+}
+.daily-body {
+  grid-area: body;
+  animation: letter-rise 0.7s 0.15s ease both;
+}
+.daily-art {
+  grid-area: art;
+  align-self: center;
+  transform-origin: 50% 0;
+  animation: letter-unfold 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.daily-art .film-player {
+  position: relative;
+  box-shadow: 0 22px 48px color-mix(in oklab, var(--studio-deep) 28%, transparent);
+}
+.daily-art .pm-play {
+  width: 76px;
+  height: 76px;
+  background: var(--primary);
+  border-color: transparent;
+  color: var(--primary-foreground);
+  box-shadow: 0 6px 18px color-mix(in oklab, black 30%, transparent);
+}
+.daily-art .pm-play:hover {
+  background: var(--primary-strong);
+}
+.daily-art .artwork-preview-caption {
+  justify-content: center;
+}
+.daily-art [role="status"],
+.daily-art [role="alert"] {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+.daily-date {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--muted-foreground);
+  margin-bottom: 22px;
+}
+.daily-feature h1,
+.daily-empty h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 5.2vw, 5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.daily-category {
+  margin-top: 18px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.daily-rule {
+  position: relative;
+  display: block;
+  width: 170px;
+  height: 1px;
+  margin: 28px 0 24px;
+  background: var(--primary);
+}
+.daily-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.daily-excerpt {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  line-height: 1.3;
+  max-width: 24em;
+}
+.daily-description {
+  margin-top: 14px;
+  max-width: 54ch;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+.daily-primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 28px;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+.daily-primary .pm-btn {
+  min-height: 56px;
+  padding: 14px 30px;
+  font-size: 1.02rem;
+}
+.daily-empty {
+  padding: 80px 0;
+  text-align: center;
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+/* The same quiet actions wherever a letter appears. */
+.letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 20px;
+  margin-left: -12px;
+}
+.text-center > .letter-actions {
+  justify-content: center;
+  margin-left: 0;
+}
+.letter-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--foreground);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.letter-action svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.letter-action:hover {
+  color: var(--primary);
+}
+.letter-action:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.letter-action:disabled {
+  cursor: default;
+}
+.letter-action-slot {
+  display: contents;
+}
+.letter-action-note {
+  flex-basis: 100%;
+  padding-left: 12px;
+  font-size: 0.85rem;
+}
+.letter-written-on {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--muted-foreground);
+}
+
+/* Letters in lists: complete cover, title and the letter's own date. */
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+  gap: 22px;
+}
+.letter-card {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--card);
+  text-align: left;
+  transition: border-color 0.2s ease;
+}
+.letter-card:hover {
+  border-color: var(--primary);
+}
+.letter-card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.letter-card-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.letter-card-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.letter-card time {
+  font-size: 0.86rem;
+  color: var(--muted-foreground);
+}
+.letter-card-kind {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.letter-month {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.pm-giving {
+  padding: 70px 0;
+}
+
+/* Take This Note With You */
+.keepsake-panel {
+  max-width: 35rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.keepsake-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.keepsake-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.keepsake-row h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.keepsake-row h3 span {
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.keepsake-row p {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.keepsake-row .keepsake-details {
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--foreground);
+}
+.keepsake-group {
+  padding: 16px 0 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.keepsake-footnote {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+@media (max-width: 900px) {
+  .daily-feature {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "head"
+      "art"
+      "body";
+    row-gap: 24px;
+    text-align: center;
+  }
+  .daily-art {
+    width: min(100%, 520px);
+    justify-self: center;
+  }
+  .daily-date {
+    margin-bottom: 14px;
+  }
+  .daily-rule {
+    display: none;
+  }
+  .daily-excerpt,
+  .daily-description {
+    margin-inline: auto;
+  }
+  .daily-primary,
+  .daily-feature .letter-actions {
+    justify-content: center;
+    margin-left: 0;
+  }
+  .daily-primary .pm-btn {
+    width: min(100%, 360px);
+  }
+  .daily-primary span {
+    flex-basis: 100%;
+  }
+  .letter-action-note {
+    padding-left: 0;
+  }
+}
+@media (max-width: 479px) {
+  .letter-card {
+    grid-template-columns: minmax(0, 104px) minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px;
+  }
+  .letter-card-title {
+    font-size: 1.3rem;
+  }
+  .letter-action {
+    padding: 8px 9px;
+    font-size: 0.84rem;
+  }
+  .keepsake-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .keepsake-row .pm-btn {
+    justify-self: start;
   }
 }

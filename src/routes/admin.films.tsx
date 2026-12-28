@@ -46,7 +46,7 @@ function FilmDashboard() {
             setOpen(true);
           }}
         >
-          Create a film
+          Create a letter
         </Button>
       </header>
       {open ? (
@@ -66,7 +66,10 @@ function FilmDashboard() {
                 <div className="space-y-2">
                   <h2 className="font-display text-3xl">{f.title}</h2>
                   <p>
-                    {f.status} · {f.publication_date} · /films/{f.slug}
+                    {f.status === "published" && Date.parse(f.publish_at) > Date.now()
+                      ? "scheduled"
+                      : f.status}{" "}
+                    · {f.publication_date} · /films/{f.slug}
                   </p>
                 </div>
                 <Button

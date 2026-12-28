@@ -5,10 +5,8 @@ import { StudioFormats } from "@/components/studio-formats";
 import { studioShareImage, studioPublicSample } from "@/lib/studio";
 import { Button } from "@/components/ui/button";
 import { NoteNotFound, RouteErrorBoundary } from "@/components/route-error";
-import { featureOptions } from "@/lib/films/public.functions";
 
 export const Route = createFileRoute("/create")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(featureOptions()),
   notFoundComponent: NoteNotFound,
   errorComponent: RouteErrorBoundary,
   head: () => ({

@@ -44,5 +44,14 @@
 - [x] Receive and store the complete approved letter and FROM / TO / DATE / TOTAL lines verbatim.
 - [x] Prepare permanent-page rendering, metadata and latest-release homepage actions; keep the founder film private until release approval.
 - [x] Activate the public founder page; the film is published and reachable by visitors.
-- [x] Keep Christmas featured on the homepage until 1 January 2027; the founder letter stays public in Letters in Motion meanwhile.
+- [x] Superseded on 28 December 2026: the newest published letter now leads the homepage automatically.
 - [ ] Real-device fullscreen/audio and external social preview appearance await owner device checks; email delivery was not exercised.
+
+# Daily note homepage and keepsake downloads
+
+- [ ] Add excerpt, description, category, creation date and extra download editions to the existing publication records.
+- [ ] Lead the homepage with the newest published letter, followed by Previous Letters and the ordered sections.
+- [ ] Add the month-by-month archive, editorial dates and consistent actions on every letter.
+- [ ] Add the "Take This Note With You" panel with the typeset PDF, original film and any uploaded editions.
+- [ ] Extend the editorial desk for the new fields, written-only letters and edition uploads.
+- [ ] Verify on phone, tablet and desktop, including real downloads.
