@@ -43,5 +43,6 @@
 - [x] Verify metadata, original media, draft privacy, sharing, playback and existing Christmas access.
 - [x] Receive and store the complete approved letter and FROM / TO / DATE / TOTAL lines verbatim.
 - [x] Prepare permanent-page rendering, metadata and latest-release homepage actions; keep the founder film private until release approval.
-- [ ] Activate the public founder page and replace the homepage feature only after owner preview/release approval; the shared Cloud data would make this live immediately.
+- [x] Activate the public founder page; the film is published and reachable by visitors.
+- [ ] Replace the homepage feature only after the owner chooses now or after 1 January 2027.
 - [ ] Real-device fullscreen/audio and external social preview appearance await owner device checks; email delivery was not exercised.
