@@ -44,5 +44,5 @@
 - [x] Receive and store the complete approved letter and FROM / TO / DATE / TOTAL lines verbatim.
 - [x] Prepare permanent-page rendering, metadata and latest-release homepage actions; keep the founder film private until release approval.
 - [x] Activate the public founder page; the film is published and reachable by visitors.
-- [ ] Replace the homepage feature only after the owner chooses now or after 1 January 2027.
+- [x] Keep Christmas featured on the homepage until 1 January 2027; the founder letter stays public in Letters in Motion meanwhile.
 - [ ] Real-device fullscreen/audio and external social preview appearance await owner device checks; email delivery was not exercised.
