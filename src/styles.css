@@ -648,11 +648,13 @@ button:focus-visible {
   border-color: var(--primary);
 }
 .on-dark .pm-btn-outline {
-  border-color: var(--studio-slate);
+  border-color: var(--studio-gold-light);
   color: var(--studio-cream);
+  background: color-mix(in oklab, var(--studio-cream) 9%, transparent);
 }
 .on-dark .pm-btn-outline:hover {
-  border-color: var(--studio-gold);
+  border-color: var(--studio-cream);
+  background: color-mix(in oklab, var(--studio-cream) 16%, transparent);
 }
 .pm-btn-light {
   background: var(--studio-cream);
@@ -815,6 +817,10 @@ button:focus-visible {
   letter-spacing: 0.025em;
   color: var(--muted-foreground);
   list-style: none;
+}
+.pm-intro .pm-trust {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 .pm-trust li::before {
   content: "◇";
@@ -1633,10 +1639,10 @@ button:focus-visible {
     min-height: 0;
   }
   .pm-hero-content {
-    padding: 32px 24px 26px;
+    padding: 26px 22px 18px;
   }
   .pm-hero :is(h1, h2) {
-    font-size: clamp(2.7rem, 13vw, 3.55rem);
+    font-size: clamp(2.3rem, 11.4vw, 3.2rem);
     line-height: 0.98;
   }
   .pm-hero-content > p {
@@ -1649,14 +1655,17 @@ button:focus-visible {
     gap: 9px;
   }
   .pm-hero-image {
-    min-height: 285px;
-    max-height: 285px;
+    min-height: 172px;
+    max-height: 172px;
   }
   .pm-hero-image img {
     object-position: 50% 54%;
   }
+  .pm-intro + .daily-feature {
+    padding-top: 20px;
+  }
   .pm-trust {
-    padding: 15px 4px;
+    padding: 11px 4px;
     gap: 10px 16px;
     justify-content: flex-start;
     font-size: 0.72rem;
@@ -1878,10 +1887,29 @@ button:focus-visible {
   color: var(--muted-foreground);
   margin-bottom: 22px;
 }
-.daily-feature h1,
-.daily-empty h1 {
+.premium-home .daily-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
   font-family: var(--font-display);
-  font-size: clamp(2.7rem, 5.2vw, 5rem);
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: var(--primary);
+}
+.premium-home .daily-heading::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--primary);
+}
+.premium-home .daily-feature h3,
+.premium-home .daily-empty h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.025em;
@@ -2139,6 +2167,16 @@ button:focus-visible {
   }
   .daily-date {
     margin-bottom: 14px;
+  }
+  .premium-home .daily-heading {
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .premium-home .daily-heading::after {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: var(--primary);
   }
   .daily-rule {
     display: none;

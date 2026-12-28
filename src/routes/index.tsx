@@ -37,16 +37,12 @@ export const Route = createFileRoute("/")({
     return {
       links: [
         { rel: "canonical", href: "https://thenoteyouneeded.today/" },
-        ...(latest
-          ? [
-              {
-                rel: "preload",
-                as: "image",
-                href: latest.poster_url,
-                fetchPriority: "high" as const,
-              },
-            ]
-          : []),
+        {
+          rel: "preload",
+          as: "image",
+          href: studioArtwork.envelope,
+          fetchPriority: "high" as const,
+        },
       ],
       meta: [
         { title: "The Note You Needed Today — Today’s letter, and words for what you carry" },
@@ -69,15 +65,49 @@ function HomePage() {
   const latest = data.letters[0];
   return (
     <AppLayout className="premium-page premium-home">
+      <section className="pm-intro">
+        <div className="pm-hero on-dark">
+          <div className="pm-hero-content">
+            <h1>
+              Some feelings deserve <em>more than a message.</em>
+            </h1>
+            <p>
+              Find words for what you carry quietly. Or give someone you love a note, a deeply
+              personal letter or a cinematic film they can keep.
+            </p>
+            <div className="pm-buttons">
+              <Link className="pm-btn pm-btn-light" to="/feelings">
+                Find the note you need <ArrowRight aria-hidden />
+              </Link>
+              <Link className="pm-btn pm-btn-outline" to="/create">
+                Create a personal note <ArrowUpRight aria-hidden />
+              </Link>
+            </div>
+          </div>
+          <div className="pm-hero-image">
+            <img
+              src={studioArtwork.envelope}
+              alt="A handmade parchment envelope sealed with burgundy MAD wax, resting on stitched midnight navy fabric"
+              width={768}
+              height={960}
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+        </div>
+        <ul className="pm-trust">
+          <li>Private by design</li>
+          <li>Your words, your approval</li>
+          <li>Made to be kept</li>
+        </ul>
+      </section>
+
       {latest ? (
         <DailyFeature film={latest} today={data.today} />
       ) : (
         <section className="daily-empty">
-          <h1>The Note You Needed Today</h1>
+          <h2>The Note You Needed Today</h2>
           <p>Words for what you carry quietly.</p>
-          <Link className="pm-btn pm-btn-primary" to="/feelings">
-            Find the note you need <ArrowRight aria-hidden />
-          </Link>
         </section>
       )}
 
@@ -214,42 +244,6 @@ function HomePage() {
             context="homepage"
           />
         </div>
-      </section>
-
-      <section>
-        <div className="pm-hero on-dark">
-          <div className="pm-hero-content">
-            <h2>
-              Some feelings deserve <em>more than a message.</em>
-            </h2>
-            <p>
-              Find words for what you carry quietly. Or give someone you love a note, a deeply
-              personal letter or a cinematic film they can keep.
-            </p>
-            <div className="pm-buttons">
-              <Link className="pm-btn pm-btn-light" to="/feelings">
-                Find the note you need <ArrowRight aria-hidden />
-              </Link>
-              <Link className="pm-btn pm-btn-outline" to="/create">
-                Create a personal note <ArrowUpRight aria-hidden />
-              </Link>
-            </div>
-          </div>
-          <div className="pm-hero-image">
-            <img
-              src={studioArtwork.envelope}
-              alt="A handmade parchment envelope sealed with burgundy MAD wax, resting on stitched midnight navy fabric"
-              width={768}
-              height={960}
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <ul className="pm-trust">
-          <li>Private by design</li>
-          <li>Your words, your approval</li>
-          <li>Made to be kept</li>
-        </ul>
       </section>
 
       <section className="pm-final">
