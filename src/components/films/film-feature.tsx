@@ -45,7 +45,11 @@ function FilmPanel({ film }: { film: Film }) {
         <FilmPlayer film={film} overlay />
       </div>
       <div className="pm-film-info">
-        <p className="editorial-eyebrow">Letters in Motion</p>
+        <p className="editorial-eyebrow">
+          {film.slug === "when-the-one-who-always-has-words-has-none"
+            ? "Letters in Motion · Latest release"
+            : "Letters in Motion"}
+        </p>
         <h2 id="home-film-heading">{film.title}</h2>
         {film.slug === "somewhere-this-christmas" ? (
           <>
@@ -60,7 +64,7 @@ function FilmPanel({ film }: { film: Film }) {
         )}
         <div className="pm-buttons">
           <Link className="pm-btn pm-btn-light" to="/films/$slug" params={{ slug: film.slug }}>
-            Watch the letter <Play aria-hidden fill="currentColor" />
+            Open Your Letter <Play aria-hidden fill="currentColor" />
           </Link>
           <Link className="pm-btn pm-btn-outline" to="/films">
             Explore the films

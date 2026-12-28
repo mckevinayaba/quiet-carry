@@ -8,6 +8,13 @@
       "when": 1798160580214,
       "tag": "0000_letters_in_motion",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798442678891,
+      "tag": "0001_allow_approved_founder_letter_duration",
+      "breakpoints": true
     }
   ]
 }

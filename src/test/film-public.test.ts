@@ -13,6 +13,15 @@ test("disabled or unpublished downloads are not exposed", async () => {
   const r = await fetch(`${origin}/api/films/qa-temporary-film/download`);
   assert.equal(r.status, 404);
 });
+test("the incomplete founder letter and its media remain private", async () => {
+  const slug = "when-the-one-who-always-has-words-has-none";
+  for (const kind of ["video", "poster", "download"]) {
+    const r = await fetch(`${origin}/api/films/${slug}/${kind}`);
+    assert.equal(r.status, 404);
+  }
+  const page = await fetch(`${origin}/films/${slug}`);
+  assert.equal(page.status, 404);
+});
 test("unknown media paths never expose files", async () => {
   const r = await fetch(`${origin}/api/films/somewhere-this-christmas/secret`);
   assert.equal(r.status, 404);

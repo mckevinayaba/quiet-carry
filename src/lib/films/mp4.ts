@@ -1,5 +1,5 @@
 // Bounded ISO-BMFF reads; never download an entire movie into server memory.
-import { validDuration } from "./types";
+import { validDuration, FOUNDER_FILM_SLUG, FOUNDER_FILM_MAX_SECONDS } from "./types";
 interface Box {
   type: string;
   start: number;
@@ -72,7 +72,10 @@ export function parseMovie(bytes: Uint8Array) {
     for (let i = 0; i < count; i++)
       ticks += v.getUint32(stts.body + 8 + i * 8) * v.getUint32(stts.body + 12 + i * 8);
     const seconds = Math.max(declared, ticks) / scale;
-    if (!validDuration(seconds)) throw new Error("No film may exceed 90 seconds");
+    // Metadata verification is independent of publication. Only the named
+    // founder release can publish above 90 seconds (enforced in the database).
+    if (!validDuration(seconds, FOUNDER_FILM_SLUG))
+      throw new Error(`Supported film metadata may not exceed ${FOUNDER_FILM_MAX_SECONDS} seconds`);
     duration = Math.max(duration, seconds);
     const kind = String.fromCharCode(...bytes.slice(hdlr.body + 8, hdlr.body + 12));
     if (kind === "vide") {
@@ -86,7 +89,7 @@ export function parseMovie(bytes: Uint8Array) {
       video = true;
     }
   }
-  if (!video || width <= 0 || height <= 0 || !validDuration(duration))
+  if (!video || width <= 0 || height <= 0 || !validDuration(duration, FOUNDER_FILM_SLUG))
     throw new Error("Unverifiable video");
   return { duration, width, height };
 }

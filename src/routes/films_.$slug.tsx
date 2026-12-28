@@ -66,6 +66,9 @@ function FilmPage() {
           Letters in Motion
         </Link>
         <h1 className="font-display text-5xl leading-tight sm:text-6xl">{f.title}</h1>
+        {f.themes.includes("A Personal Letter from Our Founder") && (
+          <p className="eyebrow-copy">A Personal Letter from Our Founder</p>
+        )}
         <p className="font-display text-2xl text-muted-foreground">{f.dedication}</p>
         <p className="text-sm text-muted-foreground">
           <time dateTime={f.publication_date}>
@@ -107,7 +110,7 @@ function FilmPage() {
         <h2 className="font-display text-4xl mb-6">{f.title}</h2>
         <p className="mb-10 font-display text-2xl italic">{f.dedication}</p>
         <div className="space-y-6 font-display text-[1.4rem] leading-[1.6] sm:text-2xl">
-          {f.letter.split("\n\n").map((paragraph, i) => (
+          {f.letter.split(/\n\n|\n(?=[^\n])/).map((paragraph, i) => (
             <p
               key={i}
               className={
@@ -120,20 +123,28 @@ function FilmPage() {
             </p>
           ))}
         </div>
-        <div className="film-receipt mt-12">
-          <p className="eyebrow-copy mb-5">Emotional receipt</p>
-          {[
-            ["FROM", f.receipt_from],
-            ["TO", f.receipt_to],
-            ["DATE", f.receipt_date],
-            ["TOTAL", f.receipt_total],
-          ].map(([key, value]) => (
-            <div key={key} className="grid grid-cols-[4rem_1fr] gap-3 py-2">
-              <span>{key}:</span>
-              <span>{value}</span>
-            </div>
-          ))}
-        </div>
+        {!f.letter.includes(`FROM: ${f.receipt_from}`) && (
+          <div className="film-receipt mt-12">
+            <p className="eyebrow-copy mb-5">Emotional receipt</p>
+            {[
+              ["FROM", f.receipt_from],
+              ["TO", f.receipt_to],
+              ["DATE", f.receipt_date],
+              ["TOTAL", f.receipt_total],
+            ].map(([key, value]) => (
+              <div key={key} className="grid grid-cols-[4rem_1fr] gap-3 py-2">
+                <span>{key}:</span>
+                <span>{value}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        {!f.letter.split("\n").some((paragraph) => paragraph.trim() === f.signature.trim()) && (
+          <p className="mt-8 font-display text-2xl film-burgundy">{f.signature}</p>
+        )}
+        {!f.letter.includes("www.thenoteyouneeded.today") && (
+          <p className="mt-3 text-sm text-muted-foreground">www.thenoteyouneeded.today</p>
+        )}
       </article>
       {f.related_notes.length > 0 && (
         <section className="mx-auto max-w-3xl space-y-5">
@@ -153,7 +164,10 @@ function FilmPage() {
           })}
         </section>
       )}
-      <DailyLetterSignup />
+      <p className="mx-auto max-w-2xl text-center font-display text-2xl">
+        If this letter found you at the right time, perhaps someone you know needs it too.
+      </p>
+      <DailyLetterSignup filmInvitation />
       <p className="text-center text-sm text-muted-foreground">
         For the words you want to keep a little longer.{" "}
         <Link className="film-text-link" to="/volume-1">

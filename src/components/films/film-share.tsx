@@ -61,6 +61,9 @@ export function FilmShare({ film, label = "Send This Letter" }: { film: Film; la
           <DialogTitle>Perhaps this letter belongs to them too.</DialogTitle>
           <DialogDescription>Send it quietly, in the way that feels right.</DialogDescription>
         </DialogHeader>
+        <p className="font-display text-xl">
+          If this letter found you at the right time, perhaps someone you know needs it too.
+        </p>
         <div className="flex flex-wrap gap-3">
           <a
             className="film-text-link"
@@ -77,6 +80,14 @@ export function FilmShare({ film, label = "Send This Letter" }: { film: Film; la
             href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
           >
             Facebook
+          </a>
+          <a
+            className="film-text-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
+          >
+            LinkedIn
           </a>
           <a
             className="film-text-link"

@@ -64,7 +64,7 @@ export const saveFilm = createServerFn({ method: "POST" })
       throw new Error(
         error.message.includes("Permanent")
           ? "A published URL cannot be changed."
-          : "Unable to save. Publishing requires the complete letter, a verified video of 90 seconds or less and a poster.",
+          : "Unable to save. Publishing requires the complete letter, verified media and a poster. The usual limit is 90 seconds; the approved founder release may be up to 7:12.",
       );
     return row;
   });

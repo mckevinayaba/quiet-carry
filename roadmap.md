@@ -34,3 +34,14 @@
 - [x] Replace cropped service images and text overlays with complete approved public artwork.
 - [x] Add accessible artwork enlargement and public film options without changing enquiries or availability.
 - [x] Apply contain styling to artwork elsewhere and verify desktop/mobile presentation and film playback; do not publish.
+
+# Founder cinematic letter
+
+- [x] Prepare the original 7:11 square film and official cover as a private draft dated 28 December 2026.
+- [x] Support the approved longer founder release while preserving short-film publication safeguards.
+- [x] Add LinkedIn sharing, gentle sharing invitation and visible existing quiet-list signup to film pages.
+- [x] Verify metadata, original media, draft privacy, sharing, playback and existing Christmas access.
+- [x] Receive and store the complete approved letter and FROM / TO / DATE / TOTAL lines verbatim.
+- [x] Prepare permanent-page rendering, metadata and latest-release homepage actions; keep the founder film private until release approval.
+- [ ] Activate the public founder page and replace the homepage feature only after owner preview/release approval; the shared Cloud data would make this live immediately.
+- [ ] Real-device fullscreen/audio and external social preview appearance await owner device checks; email delivery was not exercised.

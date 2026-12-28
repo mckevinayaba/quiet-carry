@@ -140,7 +140,7 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
       return;
     }
     try {
-      const target = Math.max(0, Math.min(frame, v.duration || 90));
+      const target = Math.max(0, Math.min(frame, v.duration || meta.duration || 90));
       if (Math.abs(v.currentTime - target) > 0.01)
         await new Promise<void>((resolve, reject) => {
           v.addEventListener("seeked", () => resolve(), { once: true });
@@ -172,7 +172,10 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
           Close editor
         </Button>
       </div>
-      <p>MP4 / H.264 · maximum 90 seconds · maximum 150 MB. Drafts remain private.</p>
+      <p>
+        MP4 / H.264 · maximum 150 MB. The usual publication limit is 90 seconds; the approved
+        founder letter may be up to 7:12. Drafts remain private.
+      </p>
       <div className="grid gap-6 md:grid-cols-2">
         <label>
           Upload video
@@ -228,7 +231,7 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
               type="number"
               step="0.1"
               min="0"
-              max="90"
+              max={meta.duration || 90}
               value={frame}
               onChange={(e) => setFrame(Number(e.target.value))}
             />
@@ -457,7 +460,9 @@ export function FilmAdminEditor({ film, onClose }: { film?: Film; onClose: () =>
             }}
           />
           <div className="film-letter whitespace-pre-wrap leading-8">
-            {form.dedication}\n\n{form.letter}
+            {form.dedication}
+            {"\n\n"}
+            {form.letter}
           </div>
         </section>
       )}

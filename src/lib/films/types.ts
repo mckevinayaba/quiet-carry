@@ -28,8 +28,11 @@ export const filmUrl = (slug: string) => `${FILM_ORIGIN}/films/${slug}`;
 export function featureActive(starts: string | null, ends: string | null, now = Date.now()) {
   return (!starts || Date.parse(starts) <= now) && (!ends || Date.parse(ends) > now);
 }
-export function validDuration(seconds: number) {
-  return Number.isFinite(seconds) && seconds > 0 && seconds <= 90;
+export const FOUNDER_FILM_SLUG = "when-the-one-who-always-has-words-has-none";
+export const FOUNDER_FILM_MAX_SECONDS = 432;
+export function validDuration(seconds: number, slug?: string) {
+  const maximum = slug === FOUNDER_FILM_SLUG ? FOUNDER_FILM_MAX_SECONDS : 90;
+  return Number.isFinite(seconds) && seconds > 0 && seconds <= maximum;
 }
 export function isPublished(film: { status: string; publish_at: string }, now = Date.now()) {
   return film.status === "published" && Date.parse(film.publish_at) <= now;

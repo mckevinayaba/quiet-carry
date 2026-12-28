@@ -21,6 +21,7 @@ export function FilmPlayer({
     [immersive, setImmersive] = useState(false),
     [loading, setLoading] = useState(false);
   async function play() {
+    if (!film.video_url) return;
     setStarted(true);
     setLoading(true);
     setError("");
@@ -61,7 +62,7 @@ export function FilmPlayer({
             type="button"
             className="pm-play"
             aria-label={`Play ${film.title}`}
-            disabled={!hydrated}
+            disabled={!hydrated || !film.video_url}
             onClick={play}
           >
             <Play aria-hidden fill="currentColor" />
@@ -76,13 +77,13 @@ export function FilmPlayer({
       />
       <div className={overlay ? "hidden" : "flex flex-wrap items-center gap-3"}>
         {!started && (
-          <Button variant="note" disabled={!hydrated} onClick={play}>
+          <Button variant="note" disabled={!hydrated || !film.video_url} onClick={play}>
             Play this letter
           </Button>
         )}
         <Button
           variant="paper"
-          disabled={!hydrated}
+          disabled={!hydrated || !film.video_url}
           onClick={() => {
             if (video.current) video.current.currentTime = 0;
             void play();
