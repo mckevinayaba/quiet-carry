@@ -49,9 +49,11 @@
 
 # Daily note homepage and keepsake downloads
 
-- [ ] Add excerpt, description, category, creation date and extra download editions to the existing publication records.
-- [ ] Lead the homepage with the newest published letter, followed by Previous Letters and the ordered sections.
-- [ ] Add the month-by-month archive, editorial dates and consistent actions on every letter.
-- [ ] Add the "Take This Note With You" panel with the typeset PDF, original film and any uploaded editions.
-- [ ] Extend the editorial desk for the new fields, written-only letters and edition uploads.
-- [ ] Verify on phone, tablet and desktop, including real downloads.
+- [x] Add excerpt, description, category, creation date and extra download editions to the existing publication records.
+- [x] Lead the homepage with the newest published letter, followed by Previous Letters and the ordered sections.
+- [x] Add the month-by-month archive, editorial dates and consistent actions on every letter.
+- [x] Add the "Take This Note With You" panel with the typeset PDF, original film and cover.
+- [x] Extend the editorial desk for the new fields, written-only letters and edition uploads.
+- [x] Verify homepage, archive, letter pages, sharing, playback and real PDF, cover and film downloads at 1280, 738 and 390px.
+- [ ] Owner to upload the founder letter's vertical edition and six chapters under Manage Films; the edition upload form itself was not exercised in a browser.
+- [ ] Owner to confirm the original creation date of "Somewhere, This Christmas"; until then it shows "Published on 25 December 2026".
