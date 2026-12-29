@@ -581,6 +581,46 @@
   border-bottom: 1px solid var(--border);
   font-size: 0.88rem;
 }
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--foreground);
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+.social-links a:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  text-decoration: none;
+}
+.social-links svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.header-social-links {
+  gap: 6px;
+}
+.mobile-social-links {
+  grid-column: 1 / -1;
+  gap: 12px;
+  padding-top: 12px;
+}
 .skip-link {
   position: fixed;
   top: 8px;
@@ -1392,6 +1432,30 @@ button:focus-visible {
 .premium-footer button:hover {
   text-decoration: underline;
 }
+.footer-contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  margin-top: 18px;
+}
+.footer-contact > a {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.footer-social-links {
+  gap: 10px;
+}
+.footer-social-links a {
+  color: var(--studio-cream);
+  border-color: var(--studio-footline);
+}
+.premium-footer .footer-social-links a:hover {
+  color: var(--studio-cream);
+  background: var(--primary);
+  border-color: var(--primary);
+  text-decoration: none;
+}
 .footer-more {
   display: flex;
   flex-wrap: wrap;
@@ -1486,14 +1550,17 @@ button:focus-visible {
 
 @media (max-width: 1120px) {
   .premium-topbar {
-    gap: 15px;
+    gap: 12px;
   }
   .premium-desktop-nav {
     gap: 15px;
     font-size: 0.81rem;
   }
   .header-utilities {
-    gap: 9px;
+    gap: 8px;
+  }
+  .header-social-links {
+    gap: 4px;
   }
   .premium-brand span {
     font-size: 1.26rem;
@@ -1533,7 +1600,8 @@ button:focus-visible {
     min-height: 74px;
   }
   .premium-desktop-nav,
-  .header-account {
+  .header-account,
+  .header-social-links {
     display: none;
   }
   .menu-button {

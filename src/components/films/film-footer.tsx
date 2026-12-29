@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { getSocialLinks } from "@/lib/films/public.functions";
 import { sampleLetterSlug, studioArtwork } from "@/lib/studio";
 import { useAppModals } from "@/components/app-modals";
+import { isOfficialPlatform, OfficialSocialLinks } from "@/components/social-links";
 export function FilmFooter() {
   const { data } = useQuery({ queryKey: ["social-links"], queryFn: () => getSocialLinks() });
   const { openFeedback } = useAppModals();
@@ -23,6 +24,10 @@ export function FilmFooter() {
             <br />
             Private by design. Personal by intention.
           </p>
+          <div className="footer-contact">
+            <a href="mailto:hello@thenoteyouneeded.today">hello@thenoteyouneeded.today</a>
+            <OfficialSocialLinks links={data} className="footer-social-links" />
+          </div>
         </div>
         <nav aria-label="Discover">
           <strong>Discover</strong>
@@ -50,8 +55,7 @@ export function FilmFooter() {
         <button type="button" onClick={openFeedback}>
           Share feedback
         </button>
-        <a href="mailto:hello@thenoteyouneeded.today">hello@thenoteyouneeded.today</a>
-        {data?.map((row) => (
+        {data?.filter((row) => !isOfficialPlatform(row.platform)).map((row) => (
           <a key={row.platform} href={row.url} target="_blank" rel="noopener noreferrer">
             {row.platform}
           </a>

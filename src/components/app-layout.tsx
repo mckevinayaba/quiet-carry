@@ -1,10 +1,13 @@
 import { ArrowUpRight, BookHeart, BookOpen, House, NotebookPen, Sun, Menu, X } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { FilmFooter } from "@/components/films/film-footer";
 import { cn } from "@/lib/utils";
 import { studioArtwork } from "@/lib/studio";
 import { AppModalsProvider } from "@/components/app-modals";
+import { OfficialSocialLinks } from "@/components/social-links";
+import { getSocialLinks } from "@/lib/films/public.functions";
 const bottomNavItems = [
   { to: "/", label: "Home", icon: House },
   { to: "/feelings", label: "Feelings", icon: BookHeart },
@@ -41,6 +44,10 @@ export function AppLayout({ children, className }: AppLayoutProps) {
 function AppLayoutShell({ children, className }: AppLayoutProps) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
+  const { data: socialLinks } = useQuery({
+    queryKey: ["social-links"],
+    queryFn: () => getSocialLinks(),
+  });
   return (
     <div className="min-h-screen">
       <a className="skip-link" href="#main-content">
@@ -72,6 +79,7 @@ function AppLayoutShell({ children, className }: AppLayoutProps) {
             ))}
           </nav>
           <div className="header-utilities">
+            <OfficialSocialLinks links={socialLinks} className="header-social-links" />
             <Link className="header-account" to="/account">
               Account
             </Link>
@@ -97,6 +105,7 @@ function AppLayoutShell({ children, className }: AppLayoutProps) {
                 {item.label}
               </Link>
             ))}
+            <OfficialSocialLinks links={socialLinks} className="mobile-social-links" />
           </nav>
         )}
       </header>
