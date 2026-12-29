@@ -46,7 +46,7 @@ test("download editions that do not exist are never offered", async () => {
 });
 test("the newest published letter leads the homepage with its date and opening words", async () => {
   const html = await (await fetch(`${origin}/`)).text();
-  const title = html.indexOf("Someone Noticed</h3>");
+  const title = html.indexOf("The Numbers That Became Prayers</h3>");
   assert.ok(title > 0);
   // The introduction opens the page and the newest note follows directly beneath it.
   const intro = html.indexOf("more than a message.</em></h1>");
@@ -54,8 +54,8 @@ test("the newest published letter leads the homepage with its date and opening w
   assert.ok(intro > 0 && heading > intro && title > heading);
   assert.match(html, /Find the note you need/);
   assert.match(html, /Create a personal note/);
-  assert.match(html, /TUESDAY · 29 DECEMBER 2026/);
-  assert.match(html, /Perhaps you never needed someone to fix your life\./);
+  assert.match(html, /WEDNESDAY · 30 DECEMBER 2026/);
+  assert.match(html, /Have you ever opened your banking app knowing the balance probably hadn/);
   for (const action of [
     "Watch the Note",
     "Read the Note",
@@ -68,6 +68,8 @@ test("the newest published letter leads the homepage with its date and opening w
   assert.ok(previous > title);
   // Earlier features move into the archive, newest first, and keep their own pages.
   const founder = html.indexOf("When the One Who Always Has Words Has None", previous);
+  const noticed = html.indexOf("Someone Noticed", previous);
+  assert.ok(noticed > previous && founder > noticed);
   assert.ok(founder > previous && html.indexOf("Somewhere, This Christmas", previous) > founder);
 });
 test("Someone Noticed is readable as text with its emphasised sentence, emotional date and logo cover", async () => {
@@ -95,6 +97,27 @@ test("Someone Noticed is readable as text with its emphasised sentence, emotiona
     assert.equal(cover.status, 200);
     assert.equal((await cover.arrayBuffer()).byteLength, 951006);
   }
+});
+test("The Numbers That Became Prayers is public with its approved receipt, related notes and original download", async () => {
+  const slug = "the-numbers-that-became-prayers";
+  const response = await fetch(`${origin}/films/${slug}`);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Published on (<!-- -->)?<time[^>]*>30 December 2026/);
+  assert.match(html, /DATE: The morning hope was all you had left to refresh\./);
+  assert.match(html, /TOTAL: A human worth no bank balance could measure\./);
+  assert.match(html, /class="letter-signature-line"[^>]*>I hope you heal from the bank balance you refreshed like hope had a reload button\.</);
+  assert.match(html, /href="\/note\/money-that-never-stretched"/);
+  assert.match(html, /You Were Not Careless/);
+  assert.match(html, /When Shame Got There First/);
+  assert.match(html, /Perhaps this note is yours\. Perhaps it belongs to someone you know\./);
+  const film = await fetch(`${origin}/api/films/${slug}/download`, {
+    headers: { Range: "bytes=0-31" },
+  });
+  assert.equal(film.status, 206);
+  assert.match(film.headers.get("content-range") ?? "", /\/15723837$/);
+  assert.match(film.headers.get("content-disposition") ?? "", /attachment; filename="the-numbers-that-became-prayers\.mp4"/);
+  assert.equal((await film.arrayBuffer()).byteLength, 32);
 });
 test("an older letter added later joins Previous Letters without replacing the newest", async () => {
   const html = await (await fetch(`${origin}/`)).text();

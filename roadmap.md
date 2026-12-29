@@ -69,3 +69,9 @@
 - [x] Publish "Someone Noticed" (29 December 2026) with its film, logo cover, exact text and receipt.
 - [x] Use the logo cover on every letter, Christmas included (owner's answer).
 - [x] Verify homepage, note page, playback and downloads.
+
+# The Numbers That Became Prayers
+
+- [x] Publish the exact approved text, original 89.5-second film and full official cover dated 30 December 2026.
+- [x] Retain the introduction and previous publications, add the approved closing invitation and related notes.
+- [x] Verify public homepage, permanent page, playback, PDF and film downloads, sharing and mobile presentation; all 20 tests pass.

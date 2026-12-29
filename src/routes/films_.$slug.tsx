@@ -72,6 +72,10 @@ export const Route = createFileRoute("/films_/$slug")({
 });
 function FilmPage() {
   const { slug } = Route.useParams();
+  const invitation =
+    slug === "the-numbers-that-became-prayers"
+      ? "Perhaps this note is yours. Perhaps it belongs to someone you know.\n\nIf it reminds you of someone, send it quietly. ♡\n\nDiscover more notes for the things we carry quietly, or subscribe to receive our quiet letters directly in your inbox."
+      : INVITATION;
   const { data: f } = useSuspenseQuery(filmOptions(slug));
   const [ended, setEnded] = useState(false);
   const player = useRef<{ play: () => void } | null>(null);
@@ -119,7 +123,7 @@ function FilmPage() {
             <h2 className="font-display text-3xl">
               Did someone cross your mind while reading this?
             </h2>
-            <p>{INVITATION}</p>
+            <p className="whitespace-pre-line">{invitation}</p>
           </div>
         )}
         <LetterActions film={f} />
@@ -190,7 +194,7 @@ function FilmPage() {
           })}
         </section>
       )}
-      <p className="mx-auto max-w-2xl text-center font-display text-2xl">{INVITATION}</p>
+      <p className="mx-auto max-w-2xl whitespace-pre-line text-center font-display text-2xl">{invitation}</p>
       <nav className="letter-paths" aria-label="Where to go next">
         <Link className="film-text-link" to="/films">
           Explore More Notes
