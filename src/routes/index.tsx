@@ -103,7 +103,7 @@ function HomePage() {
       </section>
 
       {latest ? (
-        <DailyFeature film={latest} today={data.today} />
+        <DailyFeature film={latest} />
       ) : (
         <section className="daily-empty">
           <h2>The Note You Needed Today</h2>

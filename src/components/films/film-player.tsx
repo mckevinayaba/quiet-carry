@@ -106,7 +106,7 @@ export function FilmPlayer({
       <div className={overlay ? "hidden" : "flex flex-wrap items-center gap-3"}>
         {!started && (
           <Button variant="note" disabled={!hydrated || !film.video_url} onClick={play}>
-            Watch the Letter
+            Watch the Note
           </Button>
         )}
         <Button

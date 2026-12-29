@@ -13,13 +13,11 @@ import {
 } from "@/lib/films/types";
 
 /** The newest published letter, directly beneath the homepage introduction. */
-export function DailyFeature({ film, today }: { film: Film; today: string }) {
+export function DailyFeature({ film }: { film: Film }) {
   const player = useRef<{ play: () => void } | null>(null);
   const art = useRef<HTMLDivElement>(null);
   const date = letterDate(film);
   const excerpt = openingExcerpt(film);
-  // "Today's" is only said when the letter really is from today.
-  const isToday = date === today;
   return (
     <section className="daily-feature" aria-labelledby="daily-title">
       <div className="daily-head">
@@ -54,7 +52,7 @@ export function DailyFeature({ film, today }: { film: Film; today: string }) {
               }}
             >
               <Play aria-hidden fill="currentColor" />
-              {isToday ? "Watch Today’s Letter" : "Watch the Letter"}
+              Watch the Note
             </a>
           ) : (
             <Link
@@ -63,14 +61,17 @@ export function DailyFeature({ film, today }: { film: Film; today: string }) {
               params={{ slug: film.slug }}
               hash="written-letter"
             >
-              {isToday ? "Read Today’s Letter" : "Read the Letter"} <ArrowRight aria-hidden />
+              Read the Note <ArrowRight aria-hidden />
             </Link>
           )}
           {film.video_url && (
             <span>{durationLabel(film.duration)} · Sound begins when you press play.</span>
           )}
         </div>
-        <LetterActions film={film} sendLabel="Send This Quietly" />
+        <LetterActions film={film} />
+        <Link className="pm-btn pm-btn-text daily-more" to="/films">
+          Explore More Notes <ArrowRight aria-hidden />
+        </Link>
       </div>
     </section>
   );

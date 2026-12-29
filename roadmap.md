@@ -63,3 +63,9 @@
 - [x] Publish the original 89.5-second square film with its own title card as cover, the complete letter and receipt exactly as supplied, creation date 26 December 2026 and website publication date 28 December 2026.
 - [x] Order letters by their own date so the 28 December birthday letter stays the homepage feature and this letter appears under Previous Letters.
 - [x] Verify homepage, permanent page, playback, PDF and film downloads and sharing preview at 1280 and 390px.
+
+# Someone Noticed and logo covers
+
+- [x] Publish "Someone Noticed" (29 December 2026) with its film, logo cover, exact text and receipt.
+- [x] Use the logo cover on every letter, Christmas included (owner's answer).
+- [x] Verify homepage, note page, playback and downloads.

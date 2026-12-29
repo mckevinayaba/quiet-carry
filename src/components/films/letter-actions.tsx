@@ -8,7 +8,7 @@ import { FilmShare } from "./film-share";
 /** The same quiet actions wherever a letter appears. Watching sits beside its cover. */
 export function LetterActions({
   film,
-  sendLabel = "Send Quietly",
+  sendLabel = "Send This Quietly",
 }: {
   film: Film;
   sendLabel?: string;
@@ -21,7 +21,7 @@ export function LetterActions({
         params={{ slug: film.slug }}
         hash="written-letter"
       >
-        <BookOpen aria-hidden /> Read the Letter
+        <BookOpen aria-hidden /> Read the Note
       </Link>
       <FilmDownloadPanel film={film} />
       <FilmShare

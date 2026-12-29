@@ -27,6 +27,7 @@ const filmInput = z.object({
   share_caption: z.string().max(4000),
   downloads_enabled: z.boolean(),
   excerpt: z.string().max(1000),
+  signature_line: z.string().max(1000),
   description: z.string().max(2000),
   category: z.string().max(200),
   written_on: z

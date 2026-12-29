@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
+import { BookOpen, Play } from "lucide-react";
 import { AppLayout } from "@/components/app-layout";
 import { FilmPlayer } from "@/components/films/film-player";
 import { LetterActions } from "@/components/films/letter-actions";
@@ -9,6 +10,8 @@ import { filmOptions } from "@/lib/films/public.functions";
 import { filmUrl, FILM_ORIGIN, durationLabel, letterDate, longDate } from "@/lib/films/types";
 import { getNoteByCategorySlug } from "@/lib/note-data";
 import { RouteErrorBoundary, NoteNotFound } from "@/components/route-error";
+const INVITATION =
+  "If this note found you at the right time, perhaps someone else needs it too. Send it quietly.";
 export const Route = createFileRoute("/films_/$slug")({
   loader: async ({ context, params }) => {
     const film = await context.queryClient.ensureQueryData(filmOptions(params.slug));
@@ -72,7 +75,12 @@ function FilmPage() {
   const { data: f } = useSuspenseQuery(filmOptions(slug));
   const [ended, setEnded] = useState(false);
   const player = useRef<{ play: () => void } | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
   if (!f) return null;
+  const watch = () => {
+    stage.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    player.current?.play();
+  };
   return (
     <AppLayout className="space-y-14 pb-12">
       <header className="mx-auto max-w-3xl space-y-5 py-6 text-center">
@@ -83,14 +91,26 @@ function FilmPage() {
         {(f.category || f.themes.includes("A Personal Letter from Our Founder")) && (
           <p className="eyebrow-copy">{f.category || "A Personal Letter from Our Founder"}</p>
         )}
-        <p className="font-display text-2xl text-muted-foreground">{f.dedication}</p>
+        {f.dedication && (
+          <p className="font-display text-2xl text-muted-foreground">{f.dedication}</p>
+        )}
         <p className="letter-written-on">
           {f.written_on ? "Originally written on " : "Published on "}
           <time dateTime={letterDate(f)}>{longDate(letterDate(f))}</time>
           {f.video_url && <> · {durationLabel(f.duration)}</>}
         </p>
+        <div className="letter-views">
+          {f.video_url && (
+            <button type="button" className="pm-btn pm-btn-primary" onClick={watch}>
+              <Play aria-hidden fill="currentColor" /> Watch the Note
+            </button>
+          )}
+          <a className="pm-btn pm-btn-outline" href="#written-letter">
+            <BookOpen aria-hidden /> Read the Note
+          </a>
+        </div>
       </header>
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-2xl scroll-mt-24" ref={stage}>
         <FilmPlayer film={f} eager controlRef={player} onEnded={() => setEnded(true)} />
       </div>
       <section className="mx-auto max-w-2xl space-y-5 text-center">
@@ -99,18 +119,15 @@ function FilmPage() {
             <h2 className="font-display text-3xl">
               Did someone cross your mind while reading this?
             </h2>
-            <p>If this note is not yours, perhaps it belongs to someone you know.</p>
+            <p>{INVITATION}</p>
           </div>
         )}
         <LetterActions film={f} />
-        <Link className="film-text-link" to="/feelings">
-          Find Another Note
-        </Link>
       </section>
       <article id="written-letter" className="film-letter mx-auto max-w-3xl">
         <p className="eyebrow-copy mb-8">The written letter</p>
         <h2 className="font-display text-4xl mb-6">{f.title}</h2>
-        <p className="mb-10 font-display text-2xl italic">{f.dedication}</p>
+        {f.dedication && <p className="mb-10 font-display text-2xl italic">{f.dedication}</p>}
         <div className="space-y-6 font-display text-[1.4rem] leading-[1.6] sm:text-2xl">
           {f.letter.split(/\n\n|\n(?=[^\n])/).map((paragraph, i) => (
             <p
@@ -118,7 +135,9 @@ function FilmPage() {
               className={
                 paragraph === "MAD ♡" || paragraph.startsWith("Merry Christmas")
                   ? "film-burgundy"
-                  : ""
+                  : f.signature_line && paragraph.trim() === f.signature_line.trim()
+                    ? "letter-signature-line"
+                    : ""
               }
             >
               {paragraph}
@@ -147,6 +166,11 @@ function FilmPage() {
         {!f.letter.includes("www.thenoteyouneeded.today") && (
           <p className="mt-3 text-sm text-muted-foreground">www.thenoteyouneeded.today</p>
         )}
+        {f.video_url && (
+          <button type="button" className="film-text-link mt-10" onClick={watch}>
+            Watch the Note
+          </button>
+        )}
       </article>
       {f.related_notes.length > 0 && (
         <section className="mx-auto max-w-3xl space-y-5">
@@ -166,9 +190,18 @@ function FilmPage() {
           })}
         </section>
       )}
-      <p className="mx-auto max-w-2xl text-center font-display text-2xl">
-        If this note is not yours, perhaps it belongs to someone you know.
-      </p>
+      <p className="mx-auto max-w-2xl text-center font-display text-2xl">{INVITATION}</p>
+      <nav className="letter-paths" aria-label="Where to go next">
+        <Link className="film-text-link" to="/films">
+          Explore More Notes
+        </Link>
+        <Link className="film-text-link" to="/feelings">
+          Find a Note by Feeling
+        </Link>
+        <Link className="film-text-link" to="/create">
+          Commission a Personal Note
+        </Link>
+      </nav>
       <DailyLetterSignup filmInvitation />
       <p className="text-center text-sm text-muted-foreground">
         For the words you want to keep a little longer.{" "}

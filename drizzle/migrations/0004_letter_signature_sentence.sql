@@ -1,0 +1,1 @@
+ALTER TABLE public.films ADD COLUMN signature_line text NOT NULL DEFAULT '';

@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 export function FilmShare({
   film,
-  label = "Send Quietly",
+  label = "Send This Quietly",
   trigger,
 }: {
   film: Film;
@@ -71,7 +71,7 @@ export function FilmShare({
           </DialogDescription>
         </DialogHeader>
         <p className="font-display text-xl">
-          If this note is not yours, perhaps it belongs to someone you know.
+          If this note found you at the right time, perhaps someone else needs it too. Send it quietly.
         </p>
         <div className="flex flex-wrap gap-3">
           <a

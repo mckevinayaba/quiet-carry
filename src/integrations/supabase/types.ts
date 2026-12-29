@@ -299,6 +299,7 @@ export type Database = {
           seo_title: string
           share_caption: string
           signature: string
+          signature_line: string
           slug: string
           status: string
           themes: string[]
@@ -330,6 +331,7 @@ export type Database = {
           seo_title?: string
           share_caption?: string
           signature?: string
+          signature_line?: string
           slug: string
           status?: string
           themes?: string[]
@@ -360,6 +362,7 @@ export type Database = {
           seo_title?: string
           share_caption?: string
           signature?: string
+          signature_line?: string
           slug?: string
           status?: string
           themes?: string[]

@@ -215,6 +215,7 @@ export async function buildLetterPdf(film: Film) {
       write(line, { size: 11, color: muted, center: true, after: 12 });
     else if (line === film.signature.trim()) signature(line);
     else if (line === SITE) write(line, { size: 11, color: muted, after: 4 });
+    else if (line === film.signature_line.trim()) write(line, { font: bold, color: burgundy });
     else write(line);
   }
   if (inReceipt) rule();

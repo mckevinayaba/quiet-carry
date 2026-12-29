@@ -29,6 +29,13 @@
       "when": 1798446100482,
       "tag": "0003_order_letters_by_their_own_date",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798566504932,
+      "tag": "0004_letter_signature_sentence",
+      "breakpoints": true
     }
   ]
 }

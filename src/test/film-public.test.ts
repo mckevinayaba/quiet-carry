@@ -46,22 +46,58 @@ test("download editions that do not exist are never offered", async () => {
 });
 test("the newest published letter leads the homepage with its date and opening words", async () => {
   const html = await (await fetch(`${origin}/`)).text();
-  const title = html.indexOf("When the One Who Always Has Words Has None</h3>");
+  const title = html.indexOf("Someone Noticed</h3>");
   assert.ok(title > 0);
-  // The introduction opens the page and today's letter follows directly beneath it.
+  // The introduction opens the page and the newest note follows directly beneath it.
   const intro = html.indexOf("more than a message.</em></h1>");
   const heading = html.indexOf("The Note You Needed Today</h2>");
   assert.ok(intro > 0 && heading > intro && title > heading);
   assert.match(html, /Find the note you need/);
   assert.match(html, /Create a personal note/);
-  assert.match(html, /MONDAY · 28 DECEMBER 2026/);
-  assert.match(html, /For once, I do not know what to say\./);
-  assert.ok(html.indexOf("Previous Letters") > title);
-  assert.match(html, /Somewhere, This Christmas/);
+  assert.match(html, /TUESDAY · 29 DECEMBER 2026/);
+  assert.match(html, /Perhaps you never needed someone to fix your life\./);
+  for (const action of [
+    "Watch the Note",
+    "Read the Note",
+    "Download",
+    "Send This Quietly",
+    "Explore More Notes",
+  ])
+    assert.ok(html.includes(action), action);
+  const previous = html.indexOf("Previous Letters");
+  assert.ok(previous > title);
+  // Earlier features move into the archive, newest first, and keep their own pages.
+  const founder = html.indexOf("When the One Who Always Has Words Has None", previous);
+  assert.ok(founder > previous && html.indexOf("Somewhere, This Christmas", previous) > founder);
+});
+test("Someone Noticed is readable as text with its emphasised sentence, emotional date and logo cover", async () => {
+  const page = await (await fetch(`${origin}/films/someone-noticed`)).text();
+  assert.match(
+    page,
+    /class="letter-signature-line"[^>]*>Some people do not need advice\. They need one sentence that proves someone noticed\.</,
+  );
+  assert.match(page, /DATE: When being heard became more important than being advised\./);
+  assert.match(page, /Published on (<!-- -->)?<time[^>]*>29 December 2026/);
+  assert.match(
+    page,
+    /og:image" content="https:\/\/thenoteyouneeded\.today\/api\/films\/someone-noticed\/poster"/,
+  );
+  assert.match(page, /perhaps someone else needs it too\. Send it quietly\./);
+  const film = await fetch(`${origin}/api/films/someone-noticed/download`, {
+    headers: { Range: "bytes=0-31" },
+  });
+  assert.equal(film.status, 206);
+  assert.match(film.headers.get("content-range") ?? "", /\/15334945$/);
+  await film.arrayBuffer();
+  // The logo is the cover for a letter without its own supplied cover.
+  for (const slug of ["someone-noticed", "i-hope-someone-remembers"]) {
+    const cover = await fetch(`${origin}/api/films/${slug}/poster`);
+    assert.equal(cover.status, 200);
+    assert.equal((await cover.arrayBuffer()).byteLength, 951006);
+  }
 });
 test("an older letter added later joins Previous Letters without replacing the newest", async () => {
   const html = await (await fetch(`${origin}/`)).text();
-  assert.ok(html.indexOf("When the One Who Always Has Words Has None</h3>") > 0);
   const previous = html.indexOf("Previous Letters");
   const remembers = html.indexOf("I Hope Someone Remembers", previous);
   assert.ok(previous > 0 && remembers > previous);

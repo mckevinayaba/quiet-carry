@@ -2220,3 +2220,36 @@ button:focus-visible {
     justify-self: start;
   }
 }
+
+/* Watch / read switch, the emphasised signature sentence and the quiet next steps on a note page. */
+.letter-views {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+.letter-signature-line {
+  margin-block: 2.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--film-burgundy);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.2em;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+.letter-paths {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 28px;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.daily-more {
+  margin-top: 14px;
+}
