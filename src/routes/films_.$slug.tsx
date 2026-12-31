@@ -73,7 +73,7 @@ export const Route = createFileRoute("/films_/$slug")({
 function FilmPage() {
   const { slug } = Route.useParams();
   const invitation =
-    slug === "the-numbers-that-became-prayers"
+    slug === "the-numbers-that-became-prayers" || slug === "may-our-compassion-need-no-translation"
       ? "Perhaps this note is yours. Perhaps it belongs to someone you know.\n\nIf it reminds you of someone, send it quietly. ♡\n\nDiscover more notes for the things we carry quietly, or subscribe to receive our quiet letters directly in your inbox."
       : INVITATION;
   const { data: f } = useSuspenseQuery(filmOptions(slug));
@@ -194,7 +194,9 @@ function FilmPage() {
           })}
         </section>
       )}
-      <p className="mx-auto max-w-2xl whitespace-pre-line text-center font-display text-2xl">{invitation}</p>
+      <p className="mx-auto max-w-2xl whitespace-pre-line text-center font-display text-2xl">
+        {invitation}
+      </p>
       <nav className="letter-paths" aria-label="Where to go next">
         <Link className="film-text-link" to="/films">
           Explore More Notes

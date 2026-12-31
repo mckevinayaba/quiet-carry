@@ -75,3 +75,8 @@
 - [x] Publish the exact approved text, original 89.5-second film and full official cover dated 30 December 2026.
 - [x] Retain the introduction and previous publications, add the approved closing invitation and related notes.
 - [x] Verify public homepage, permanent page, playback, PDF and film downloads, sharing and mobile presentation; all 20 tests pass.
+
+# May Our Compassion Need No Translation
+
+- [x] Publish the exact approved New Year letter, original square film, vertical edition and supplied cover dated 1 January 2027.
+- [x] Keep the closing invitation, verify homepage, permanent page, playback, PDF and both film downloads, sharing and mobile layout.
